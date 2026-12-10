@@ -33,12 +33,12 @@ export const skills = [
   { group: 'Cloud & DevOps', items: 'AWS (Security Guardian certified), OCI, GCP/GKE, Kubernetes, Docker, Terraform, CI/CD' },
 ];
 
-// Headline numbers shown on the home page. All from the public resume.
+// Headline numbers shown on the home page, biggest impact first. All from the public resume.
 export const highlights = [
-  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell from 6 to 1', where: 'Oracle' },
-  { stat: '75s → 0.5s', label: 'AI architecture review launch time (150× faster), ending timeouts on about 70% of launches', where: 'Oracle' },
-  { stat: '17.4s → 0.85s', label: 'on a 100K-device request; P99 API latency down up to 97%, CI builds 70% faster', where: 'Oracle' },
-  { stat: '120 → 25', label: 'high-severity tickets per week after a DevSecOps overhaul; deploy cycles 45 → 10 days', where: 'Amazon' },
   { stat: '$2.5M / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
-  { stat: '87% vs 40%', label: 'of planted factual errors caught by Second Read, against a single-prompt baseline', where: 'Side project' },
+  { stat: '+40%', label: 'conversion on AWS account sign-up after moving it off a legacy backend, with 55% lower latency', where: 'Amazon' },
+  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell from 6 to 1', where: 'Oracle' },
+  { stat: '120 → 25', label: 'high-severity tickets per week after a DevSecOps overhaul; deploy cycles 45 → 10 days', where: 'Amazon' },
+  { stat: '3 weeks → 1', label: 'to finalize a store planogram, on a service that became the blueprint for hundreds of microservices', where: 'Amazon' },
+  { stat: '−97%', label: 'P99 latency on OCI infrastructure APIs, and CI builds 70% faster', where: 'Oracle' },
 ];
