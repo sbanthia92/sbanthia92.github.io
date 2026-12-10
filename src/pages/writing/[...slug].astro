@@ -12,10 +12,12 @@ const d = post.data;
 ---
 <Base title={d.title} description={d.description}>
   <article class="prose">
-    <a class="mono" href="/writing" style="color:var(--muted);text-decoration:none">← Writing</a>
-    <h1 class="page">{d.title}</h1>
-    <div class="mono" style="color:var(--muted);margin-bottom:28px">{fmtDate(d.date)}</div>
-    {d.cover && <Image class="cover" src={d.cover} alt="" widths={[800, 1400]} />}
+    <header class="page-head">
+      <a class="back" href="/writing">← Writing</a>
+      <h1>{d.title}</h1>
+      <div class="muted small">{fmtDate(d.date)}</div>
+    </header>
+    {d.cover && <Image class="page-cover" src={d.cover} alt="" widths={[800, 1400]} />}
     <div class="md"><Content /></div>
   </article>
 </Base>

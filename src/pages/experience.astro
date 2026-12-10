@@ -5,7 +5,9 @@ import { getExperience } from '../data/queries';
 const items = await getExperience();
 ---
 <Base title="Experience" description="Where I've worked and what I shipped.">
-  <h1 class="page">Experience</h1>
-  <p class="lede">Roles and what I got done in them.</p>
+  <header class="page-head">
+    <h1>Experience</h1>
+    <p class="lead">Roles and what I got done in them.</p>
+  </header>
   <ExperienceList items={items} />
 </Base>

@@ -19,4 +19,4 @@ Each post is grounded in source-verified facts, passed through two yes/no editor
 2. **Research**: the full article plus concurrent web searches become a brief where every claim is tagged with its sources.
 3. **Assessment**: an editor step asks whether the answer has an independent source and whether there is a real story.
 4. **Generation** with a code-level length check and a separate fact check; failing drafts are sent back up to twice.
-5. **Publishing** to X with a map card and a source reply.
+5. **Publishing** to X with a map card, up to three public-domain photos of the place (each checked by a small model), and a source reply.
