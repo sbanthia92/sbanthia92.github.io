@@ -14,6 +14,7 @@ const projects = defineCollection({
       draft: z.boolean().default(false),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
+      coverSrc: z.string().optional(), // public path for an animated cover (GIF), served as-is; used when there is no cover
       coverAlt: z.string().default(''),
       coverFit: z.enum(['cover', 'contain']).default('cover'), // contain = show whole image on cards, no cropping
       gallery: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).default([]),

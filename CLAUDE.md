@@ -21,16 +21,25 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies, currently empty), `education`, `skills`, `highlights` (home-page stat tiles).
+- `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies, currently empty), `education`, `skills`, `highlights` (home-page stat tiles; the last one is a side-project stat).
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for three collections.
-  - `projects/*.md`: `title, summary, order, featured, draft, tags, cover, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`.
+  - `projects/*.md`: `title, summary, order, featured, draft, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`. The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
   - `writing/*.md`: `title, description, date, tags, cover, draft`. Page at `/writing/<file-name>`. Set `draft: false` to publish.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`, `writing/index`, `writing/[...slug]`.
-- `src/components/`: `ProjectCard`, `ExperienceList`, `PostList`. `src/layouts/Base.astro` holds head, nav, footer, theme toggle.
-- `src/styles/global.css`: all styling. Light/dark via CSS variables; editorial serif (Newsreader) plus JetBrains Mono for labels.
+- `src/components/`: `ProjectCard`, `ExperienceList`, `PostList`. `src/layouts/Base.astro` holds head, nav and footer.
+- Gallery images link to their full-size file.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
+
+## Style
+- The site follows the shared style guide: https://github.com/sbanthia92/Style-guide (read its `CLAUDE.md`). Warm black, one gold accent, Inter (JetBrains Mono for dates and code). **Dark only, no theme toggle.**
+- `Base.astro` links the guide's `ui.css` and `reveal.js` from jsDelivr (`@main`), so token changes in the guide reach this site automatically. Do not copy or edit `ui.css` here.
+- Use the guide's components as they are: `.nav`, `.container`, `.btn btn-primary|btn-secondary|btn-ghost`, `.card.hover`, `.tag`, `.eyebrow`, `.lead`, `.reveal`.
+- `src/styles/global.css` holds site layout only (hero, stats, project cards, experience rows, prose, gallery) and uses only the guide's tokens (`var(--surface)`, `var(--s5)`, `var(--r)`, ...). No raw colors, other fonts or radii.
+- Before pushing, run the guide's check and fix every finding: `node <Style-guide clone>/scripts/check.mjs src` (must print "clean").
+- Avoid class names that collide with `ui.css` or with `coverFit` values (`cover`, `contain`): the page cover image is `.page-cover` for that reason. `ui.css` also defines `.num`, `.grid`, `.card`, `.note`, `.tabs`.
+- jsDelivr is blocked in cloud sessions. For local screenshots, route `cdn.jsdelivr.net` to a clone of the Style-guide repo in Playwright.
 
 ## Images and screenshots
 - Screenshots are real captures, cropped to the important region so text is legible (crop with Pillow; keep the full-resolution original out of the repo).
@@ -38,25 +47,29 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - Gallery images display at natural size; low-resolution phone screenshots stay soft rather than being stretched.
 
 ## Content rules
-- Experience and highlights use only facts and numbers from the public resume. The private "body of work" doc has more internal metrics (Oracle CI build, launch latency, device-selection P99, architecture-review skill) and names internal tools; these were deliberately left out. Add them only after the owner confirms they are safe to publish, and rephrase without internal tool names.
+- Experience, highlights, skills and education use only facts and numbers from the public resume: the Google Doc `Shubham_Banthia_Resume` in the owner's Drive (last synced December 2026). It now includes the Oracle CI build, review-launch latency and Codex review skill numbers, so those are public. The private "body of work" doc has more internal metrics (for example device-selection P99) and internal tool names; leave those out unless the owner confirms, and rephrase without internal tool names.
 - Do not publish phone number or city.
-- Tone is relaxed and plain, not a slogan. Current hero headline is a single sentence about 10+ years of distributed systems at Amazon, Oracle and Harness, now having fun with AI agents.
+- Tone is relaxed and plain, not a slogan. Current hero headline: "10 years of distributed systems at Amazon, Oracle and Harness. Now building AI agents." (the resume says 10 years, not 10+).
 - No RSS feed (removed on request). Sitemap integration is kept.
 
 ## Projects on the site
-The Gaffer (`gaffer`), fpl-context-mcp, Review Desk, Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (the resume still says `sports-context-mcp`).
+The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
+- **The Gaffer**: no Pinecone and no press RAG any more (dropped for licensing); player news comes from Claude's web search and nothing is stored. Season stats come through `fpl-context-mcp` 0.7.x (Postgres). Don't describe it as text-to-SQL. Screenshots are real captures of the Gaffer UI run locally from its repo (`ui/`, `npx vite`); the live site `the-gaffer.io` is blocked in cloud sessions.
+- **fpl-context-mcp**: current versions read the public FPL API directly, with no database and nine tools. The Gaffer still pins an older database-backed version.
+- **Second Read**: cover is the repo's `docs/demo.gif` (in `public/projects/second-read/`). Its own site is https://shubhambanthia.com/second-read/.
+- **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
 - Hobbies section on About is a placeholder (`interests` in `site.ts`).
 - `src/content/writing/hello.md` is a hidden draft example; replace or delete.
-- Review Desk screenshot text is still small on the card; a tighter 16:9 crop would help.
+- Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
 
 ## Potential next features
 Ideas, roughly by value for effort. Move an item to "Structure" above once built, and delete it from here.
 1. **Social preview image**: Open Graph / Twitter card image per page (currently only title and description), so shared links look good.
 2. **Favicon and site icon**: simple SB mark; none set yet.
 3. **Resume page / PDF**: `/resume` page rendered from the experience collection, plus a downloadable PDF. Keep the public-resume-only content rule.
-4. **Writing upgrades**: tags page and tag filters, reading time, previous/next links, code highlighting theme that matches light/dark, optional MDX. RSS was removed on request; re-add only if asked.
+4. **Writing upgrades**: tags page and tag filters, reading time, previous/next links, a code highlighting theme that matches the dark style guide, optional MDX. RSS was removed on request; re-add only if asked.
 5. **Project detail upgrades**: "Built with" and "What I learned" sections, per-project metrics, and a live demo embed (for example a Gaffer iframe or video).
 6. **Analytics**: privacy-friendly page views (Cloudflare Web Analytics is free and the domain is already on Cloudflare).
 7. **Contact**: simple form via a static form service, or keep mailto. No server code.
@@ -66,7 +79,7 @@ Ideas, roughly by value for effort. Move an item to "Structure" above once built
 11. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
 12. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
 13. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
-14. **Mobile and performance pass**: check all pages at phone width, lazy-load gallery, preload fonts.
+14. **Mobile and performance pass**: check all pages at phone width, lazy-load gallery, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
 
 ## Commits
 Commit messages end with the Co-Authored-By line for Claude. Work directly on `main`; each push deploys.

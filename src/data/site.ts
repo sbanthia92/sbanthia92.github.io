@@ -1,8 +1,8 @@
 // Edit this file to change name, nav, links and interests across the site.
 export const site = {
   name: 'Shubham Banthia',
-  tagline: 'Staff software engineer',
-  description: 'Staff software engineer with 10+ years in distributed systems and cloud infrastructure, now building AI agents and MCP servers.',
+  tagline: 'Staff-level software engineer',
+  description: 'Staff-level software engineer building production AI agents. 10 years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
     { label: 'GitHub', url: 'https://github.com/sbanthia92' },
@@ -23,22 +23,22 @@ export const interests: { title: string; note: string }[] = [
 ];
 
 export const education = [
-  { degree: 'MS, Computer Science', school: 'Santa Clara University', year: '2016' },
+  { degree: 'MS, Computer Science and Engineering', school: 'Santa Clara University', year: '2016' },
   { degree: 'BE, Electronics Engineering', school: 'University of Mumbai', year: '2014' },
 ];
 
 export const skills = [
-  { group: 'Languages', items: 'Java, Python, TypeScript, Go, Ruby, C#, SQL' },
-  { group: 'Cloud', items: 'AWS (Security Guardian certified), GCP, Terraform, Kubernetes, Docker' },
-  { group: 'AI', items: 'Claude API and tool use, MCP servers, RAG, text-to-SQL, Ollama, agentic systems' },
+  { group: 'AI', items: 'Claude API, MCP, multi-agent systems, agent evals (seeded-error harnesses, LLM-as-judge), tool calling, structured outputs, prompt caching, model routing, Ollama, Claude Code, Codex' },
+  { group: 'Languages', items: 'Python, Java (Spring), TypeScript/Node.js, Go, SQL, Ruby (Rails)' },
+  { group: 'Cloud & DevOps', items: 'AWS (Security Guardian certified), OCI, GCP/GKE, Kubernetes, Docker, Terraform, CI/CD' },
 ];
 
-// Headline numbers shown on the home page. All from the resume.
+// Headline numbers shown on the home page. All from the public resume.
 export const highlights = [
-  { stat: '100+', label: 'engineers adopted the LLM-powered SSH agent I led as their standard tool', where: 'Oracle' },
-  { stat: '17.4s → 0.85s', label: 'on a 100K-device request, across 7 high-volume infrastructure APIs', where: 'Oracle' },
-  { stat: '120 → 25', label: 'high-severity tickets per week after a DevSecOps overhaul', where: 'Amazon' },
-  { stat: '45 → 10 days', label: 'deployment cycles, alongside a 50% faster security review', where: 'Amazon' },
-  { stat: '$2.5M / yr', label: 'saved re-architecting AWS phone PIN verification in-house', where: 'Amazon' },
-  { stat: '−67%', label: 'planogram finalization time on a first-of-its-kind serverless platform', where: 'Amazon' },
+  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell from 6 to 1', where: 'Oracle' },
+  { stat: '75s → 0.5s', label: 'AI architecture review launch time (150× faster), ending timeouts on about 70% of launches', where: 'Oracle' },
+  { stat: '17.4s → 0.85s', label: 'on a 100K-device request; P99 API latency down up to 97%, CI builds 70% faster', where: 'Oracle' },
+  { stat: '120 → 25', label: 'high-severity tickets per week after a DevSecOps overhaul; deploy cycles 45 → 10 days', where: 'Amazon' },
+  { stat: '$2.5M / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
+  { stat: '87% vs 40%', label: 'of planted factual errors caught by Second Read, against a single-prompt baseline', where: 'Side project' },
 ];
