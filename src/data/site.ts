@@ -1,4 +1,4 @@
-// Edit this file to change name, nav, links and interests across the site.
+// Edit this file to change name, nav and links across the site.
 export const site = {
   name: 'Shubham Banthia',
   tagline: 'Staff-level software engineer',
@@ -12,15 +12,9 @@ export const site = {
   nav: [
     { label: 'Projects', href: '/projects' },
     { label: 'Experience', href: '/experience' },
-    { label: 'Writing', href: '/writing' },
     { label: 'About', href: '/about' },
   ],
 };
-
-// Add hobbies here. Each item: title + short line. Empty list shows a placeholder.
-export const interests: { title: string; note: string }[] = [
-  // { title: 'Running', note: 'Why you like it.' },
-];
 
 export const education = [
   { degree: 'MS, Computer Science and Engineering', school: 'Santa Clara University', year: '2016' },
