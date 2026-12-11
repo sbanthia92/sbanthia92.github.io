@@ -21,7 +21,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies; the About page hides "Outside work" while it is empty), `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/site.ts`: name, tagline, nav, social links, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
   - `projects/*.md`: `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
@@ -53,6 +53,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - Tone is relaxed and plain, not a slogan. Current hero headline: "10 years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents." (the resume says 10 years, not 10+).
 - No RSS feed (removed on request). Sitemap integration is kept.
 - No Writing section (removed on request, December 2026): no nav item, home section, pages or collection. Re-add only if asked.
+- No hobbies / "Outside work" section on About (removed on request, December 2026).
 
 ## Projects on the site
 The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
@@ -62,7 +63,6 @@ The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from
 - **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
-- Hobbies: `interests` in `site.ts` is empty, so About shows no "Outside work" section yet.
 - Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
 
 ## Potential next features
