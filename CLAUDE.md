@@ -24,7 +24,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies, currently empty), `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for three collections.
-  - `projects/*.md`: `title, summary, order, featured, draft, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`. The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
+  - `projects/*.md`: `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
   - `writing/*.md`: `title, description, date, tags, cover, draft`. Page at `/writing/<file-name>`. Set `draft: false` to publish.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`, `writing/index`, `writing/[...slug]`.
@@ -58,7 +58,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
 - **The Gaffer**: no Pinecone and no press RAG any more (dropped for licensing); player news comes from Claude's web search and nothing is stored. Season stats come through `fpl-context-mcp` 0.7.x (Postgres). Don't describe it as text-to-SQL. Screenshots are real captures of the Gaffer UI run locally from its repo (`ui/`, `npx vite`); the live site `the-gaffer.io` is blocked in cloud sessions.
 - **fpl-context-mcp**: current versions read the public FPL API directly, with no database and nine tools. The Gaffer still pins an older database-backed version.
-- **Second Read**: cover is the repo's `docs/demo.gif` (in `public/projects/second-read/`). Its own site is https://shubhambanthia.com/second-read/.
+- **Second Read**: cover is the repo's `docs/demo.gif` (in `public/projects/second-read/`). Its card links straight to its own site, https://shubhambanthia.com/second-read/ (via `href`); the `/projects/second-read` page still exists.
 - **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
