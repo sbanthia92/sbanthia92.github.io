@@ -12,12 +12,11 @@ export const site = {
   nav: [
     { label: 'Projects', href: '/projects' },
     { label: 'Experience', href: '/experience' },
-    { label: 'Writing', href: '/writing' },
     { label: 'About', href: '/about' },
   ],
 };
 
-// Add hobbies here. Each item: title + short line. Empty list shows a placeholder.
+// Add hobbies here. Each item: title + short line. The About page hides the section while this is empty.
 export const interests: { title: string; note: string }[] = [
   // { title: 'Running', note: 'Why you like it.' },
 ];

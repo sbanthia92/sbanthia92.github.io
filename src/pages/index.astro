@@ -2,12 +2,10 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceList from '../components/ExperienceList.astro';
-import PostList from '../components/PostList.astro';
 import { site, highlights } from '../data/site';
-import { getProjects, getExperience, getPosts } from '../data/queries';
+import { getProjects, getExperience } from '../data/queries';
 const projects = (await getProjects()).filter((p) => p.data.featured);
 const experience = (await getExperience()).slice(0, 3);
-const posts = (await getPosts()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
@@ -42,10 +40,5 @@ const posts = (await getPosts()).slice(0, 3);
   <section class="block">
     <div class="sec-head"><h2>Experience</h2><a href="/experience">Full history →</a></div>
     <ExperienceList items={experience} showHighlights={false} />
-  </section>
-
-  <section class="block">
-    <div class="sec-head"><h2>Writing</h2><a href="/writing">All writing →</a></div>
-    <PostList posts={posts} />
   </section>
 </Base>

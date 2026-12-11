@@ -39,18 +39,4 @@ const experience = defineCollection({
   }),
 });
 
-// Essays, notes, anything you write. Add a .md file and it appears.
-const writing = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      date: z.coerce.date(),
-      tags: z.array(z.string()).default([]),
-      cover: image().optional(),
-      draft: z.boolean().default(false),
-    }),
-});
-
-export const collections = { projects, experience, writing };
+export const collections = { projects, experience };

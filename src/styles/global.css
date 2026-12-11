@@ -68,14 +68,6 @@
 .job ul { margin: var(--s3) 0 0; padding-left: var(--s5); color: var(--muted); }
 .job li { margin-bottom: var(--s2); }
 
-/* ---------- Writing list ---------- */
-.posts a.post { display: grid; grid-template-columns: 140px 1fr; gap: var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--line); color: var(--ink); }
-.posts a.post:hover { text-decoration: none; }
-.posts a.post:hover h3 { color: var(--accent); }
-.post .date { color: var(--muted); font-family: var(--mono); font-size: 13px; padding-top: var(--s1); }
-.post h3 { margin-bottom: var(--s1); transition: color var(--fast) var(--ease); }
-.post p { margin: 0; color: var(--muted); }
-
 .empty { border: 1px dashed var(--line-strong); border-radius: var(--r); padding: var(--s5); color: var(--muted); }
 
 /* ---------- Two-column rows (About) ---------- */
@@ -84,7 +76,7 @@
 .pair h3 { margin: 0; font-size: 16px; }
 .pair p { margin: 0; color: var(--muted); }
 
-/* ---------- Project and post pages ---------- */
+/* ---------- Project pages ---------- */
 .prose { max-width: 720px; }
 .page-cover { width: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); margin: var(--s2) 0 var(--s6); }
 .page-cover-anim { max-width: 900px; }
@@ -109,7 +101,7 @@
 @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) {
   .projects, .stats { grid-template-columns: 1fr; }
-  .job, .pair, .posts a.post { grid-template-columns: 1fr; gap: var(--s1); }
+  .job, .pair { grid-template-columns: 1fr; gap: var(--s1); }
   .hero { padding: var(--s7) 0 var(--s6); }
   .nav-inner { flex-wrap: wrap; padding-top: var(--s2); padding-bottom: var(--s2); }
 }
