@@ -12,6 +12,7 @@ const projects = defineCollection({
       order: z.number().default(100), // lower = earlier
       featured: z.boolean().default(true),
       draft: z.boolean().default(false),
+      href: z.string().url().optional(), // card links here (an external site) instead of /projects/<id>
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverSrc: z.string().optional(), // public path for an animated cover (GIF), served as-is; used when there is no cover

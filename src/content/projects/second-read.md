@@ -2,6 +2,7 @@
 title: Second Read
 summary: Multi-agent document reviewer that checks your facts against the web and shows its sources. One MCP tool.
 order: 3
+href: "https://shubhambanthia.com/second-read/"
 tags: [Python, Multi-agent, MCP, Claude API, Evals]
 coverSrc: /projects/second-read/demo.gif
 coverFit: contain
