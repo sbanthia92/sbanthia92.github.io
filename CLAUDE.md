@@ -21,7 +21,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies, currently empty), `education`, `skills`, `highlights` (home-page stat tiles; the last one is a side-project stat).
+- `src/data/site.ts`: name, tagline, nav, social links, `interests` (hobbies, currently empty), `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for three collections.
   - `projects/*.md`: `title, summary, order, featured, draft, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`. The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
@@ -47,9 +47,11 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - Gallery images display at natural size; low-resolution phone screenshots stay soft rather than being stretched.
 
 ## Content rules
-- Experience, highlights, skills and education use only facts and numbers from the public resume: the Google Doc `Shubham_Banthia_Resume` in the owner's Drive (last synced December 2026). It now includes the Oracle CI build, review-launch latency and Codex review skill numbers, so those are public. The private "body of work" doc has more internal metrics (for example device-selection P99) and internal tool names; leave those out unless the owner confirms, and rephrase without internal tool names.
+- Highlights, skills and education use only facts from the public resume: the Google Doc `Shubham_Banthia_Resume` in the owner's Drive (last synced December 2026).
+- The Experience page also uses data points from the owner's "Shubham_Body_of_Work" Google Doc (approved December 2026): extra Oracle P99 wins, how the CI build was cut, Vetting security, mentoring, non-root fix, workflow restart script and AI code review adoption, and PIN rollout and planogram details. Rules: no internal tool or system names (Greenlit, Bitbucket, CDS, Conductor, ...), and **state latency and timing wins as percentages, not raw seconds or minutes**. Leave out interview-only material (outage story, peer on a PIP, gaps, soft skills). The doc's Gaffer section is out of date.
+- The non-root fix, workflow restart script and AI code review stories are placed under AWS Vetting (the doc says "previous team" and mentions SWF, which Vetting uses); the owner has not confirmed this.
 - Do not publish phone number or city.
-- Tone is relaxed and plain, not a slogan. Current hero headline: "10 years of distributed systems at Amazon, Oracle and Harness. Now building AI agents." (the resume says 10 years, not 10+).
+- Tone is relaxed and plain, not a slogan. Current hero headline: "10 years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents." (the resume says 10 years, not 10+).
 - No RSS feed (removed on request). Sitemap integration is kept.
 
 ## Projects on the site
