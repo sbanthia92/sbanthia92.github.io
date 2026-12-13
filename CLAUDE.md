@@ -21,19 +21,21 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/site.ts`: name, tagline, nav, social links, `umamiId`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/updated.ts`: date of the latest git commit, read at build time; shown in the footer as "Last updated" on every page.
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
   - `projects/*.md`: `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
-- `src/components/`: `ProjectCard`, `ExperienceList`. `src/layouts/Base.astro` holds head, nav and footer.
+- `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar, the contact card (end of every page) and the footer.
+- **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set. Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
 - Gallery images link to their full-size file.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
 ## Style
-- The site follows the shared style guide: https://github.com/sbanthia92/Style-guide (read its `CLAUDE.md`). Warm black, one gold accent, Inter (JetBrains Mono for dates and code). **Dark only, no theme toggle.**
-- `Base.astro` links the guide's `ui.css` and `reveal.js` from jsDelivr (`@main`), so token changes in the guide reach this site automatically. Do not copy or edit `ui.css` here.
+- The site follows the shared style guide: https://github.com/sbanthia92/Style-guide (read its `CLAUDE.md`). Warm black, one gold accent, Inter (JetBrains Mono for dates and code). **Dark by default, with a light / dark toggle** (owner asked, December 2026). The light tokens and the toggle come from the guide (`ui.css` `:root[data-theme="light"]`, `.theme-toggle`, `theme.js`); never write light overrides in this site.
+- `Base.astro` links the guide's `ui.css`, `theme.js` (in `<head>`, not deferred, so there is no flash) and `reveal.js` from jsDelivr (`@main`), so token changes in the guide reach this site automatically. Do not copy or edit `ui.css` here.
 - Use the guide's components as they are: `.nav`, `.container`, `.btn btn-primary|btn-secondary|btn-ghost`, `.card.hover`, `.tag`, `.eyebrow`, `.lead`, `.reveal`.
 - `src/styles/global.css` holds site layout only (hero, stats, project cards, experience rows, prose, gallery) and uses only the guide's tokens (`var(--surface)`, `var(--s5)`, `var(--r)`, ...). No raw colors, other fonts or radii.
 - Before pushing, run the guide's check and fix every finding: `node <Style-guide clone>/scripts/check.mjs src` (must print "clean").
@@ -63,6 +65,8 @@ The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from
 - **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
+- Analytics is off until the owner creates the Umami Cloud site and its ID is put in `site.umamiId`.
+- jsDelivr caches `@main` for up to about 12 hours, so guide changes (like the light theme) can take that long to show here.
 - Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
 
 ## Potential next features
@@ -71,15 +75,14 @@ Ideas, roughly by value for effort. Move an item to "Structure" above once built
 2. **Favicon and site icon**: simple SB mark; none set yet.
 3. **Resume page / PDF**: `/resume` page rendered from the experience collection, plus a downloadable PDF. Keep the public-resume-only content rule.
 4. **Project detail upgrades**: "Built with" and "What I learned" sections, per-project metrics, and a live demo embed (for example a Gaffer iframe or video).
-5. **Analytics**: privacy-friendly page views (Cloudflare Web Analytics is free and the domain is already on Cloudflare).
-6. **Contact**: simple form via a static form service, or keep mailto. No server code.
-7. **Search**: client-side search over projects (Pagefind works with static Astro).
-8. **Now / Uses pages**: short pages on current focus and tooling; easy to extend later.
-9. **Timeline view** for experience, with company logos (only with permission to use them).
-10. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
-11. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
-12. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
-13. **Mobile and performance pass**: check all pages at phone width, lazy-load gallery, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
+5. **Contact form**: a form via a static form service, in place of the mailto contact card. No server code.
+6. **Search**: client-side search over projects (Pagefind works with static Astro).
+7. **Now / Uses pages**: short pages on current focus and tooling; easy to extend later.
+8. **Timeline view** for experience, with company logos (only with permission to use them).
+9. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
+10. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
+11. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
+12. **Mobile and performance pass**: check all pages at phone width, lazy-load gallery, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
 
 ## Commits
 Commit messages end with the Co-Authored-By line for Claude. Work directly on `main`; each push deploys.
