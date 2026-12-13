@@ -9,6 +9,8 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/shubhambanthia' },
     // { label: 'X', url: '' },
   ],
+  // Umami Cloud website ID (Settings > Websites in cloud.umami.is). Empty = no analytics script.
+  umamiId: '',
   nav: [
     { label: 'Projects', href: '/projects' },
     { label: 'Experience', href: '/experience' },

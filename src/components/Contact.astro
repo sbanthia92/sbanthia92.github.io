@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const linkedin = site.social.find((s) => s.label === 'LinkedIn');
+---
+<section class="card contact" aria-labelledby="contact-title">
+  <p class="eyebrow">Say hi</p>
+  <h2 id="contact-title">Got an idea? Let's build it.</h2>
+  <p>I'm always up for building something cool. If you've got an idea, a suggestion for something new, or thoughts on something I've built, I'd love to hear it. No pitch needed, just drop me a note.</p>
+  <div class="row">
+    <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+    {linkedin && <a class="btn btn-secondary" href={linkedin.url}>LinkedIn</a>}
+  </div>
+</section>
