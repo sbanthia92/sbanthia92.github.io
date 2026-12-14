@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { lastUpdated } from '../data/updated';
-import Contact from '../components/Contact.astro';
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
 const full = title ? `${title} · ${site.name}` : site.name;
@@ -22,9 +21,9 @@ const path = Astro.url.pathname;
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@main/ui.css" />
+  <link rel="stylesheet" href={`https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@${site.guideRef}/ui.css`} />
   <!-- Not deferred: applies the saved light/dark choice before first paint. -->
-  <script is:inline src="https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@main/theme.js"></script>
+  <script is:inline src={`https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@${site.guideRef}/theme.js`}></script>
   {site.umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiId}></script>}
 </head>
 <body>
@@ -45,7 +44,6 @@ const path = Astro.url.pathname;
   </nav>
   <main class="container">
     <slot />
-    <Contact />
   </main>
   <footer class="container">
     <div class="site-footer">
@@ -57,7 +55,7 @@ const path = Astro.url.pathname;
     </span>
     </div>
   </footer>
-  <script src="https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@main/reveal.js" defer></script>
+  <script is:inline src={`https://cdn.jsdelivr.net/gh/sbanthia92/Style-guide@${site.guideRef}/reveal.js`} defer></script>
   <script>
     // Scroll progress bar: fills as the page scrolls.
     const bar = document.querySelector<HTMLElement>('.scroll-progress');

@@ -9,6 +9,9 @@ export const site = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/shubhambanthia' },
     // { label: 'X', url: '' },
   ],
+  // Style-guide commit that ui.css, theme.js and reveal.js load from (jsDelivr). Pinned because
+  // jsDelivr caches @main for days. Bump it to the guide's latest main commit after a guide change.
+  guideRef: 'a3213d3b455d9376fd3e0da8e32dd4edcc8d565c',
   // Umami Cloud website ID (Settings > Websites in cloud.umami.is). Empty = no analytics script.
   umamiId: '',
   nav: [

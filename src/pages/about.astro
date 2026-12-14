@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, education, skills } from '../data/site';
+import Contact from '../components/Contact.astro';
 ---
 <Base title="About" description={`About ${site.name}`}>
   <header class="page-head">
@@ -18,4 +19,6 @@ import { site, education, skills } from '../data/site';
     <div class="sec-head"><h2>Education</h2></div>
     {education.map((e) => <div class="pair reveal"><h3>{e.year}</h3><p>{e.degree}, {e.school}</p></div>)}
   </section>
+
+  <Contact />
 </Base>
