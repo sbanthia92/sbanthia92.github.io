@@ -13,7 +13,7 @@ const experience = (await getExperience()).slice(0, 3);
     <h1>10 years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents.</h1>
     <p class="lead">I build backend systems and cloud infrastructure, and lately AI agents that engineers use every day. Here are a few results from work and the side projects I build for fun.</p>
     <div class="row">
-      <a class="btn btn-primary" href="/projects">See projects</a>
+      <a class="btn btn-primary" href="/projects">See personal projects</a>
       {site.social.map((s) => <a class="btn btn-secondary" href={s.url}>{s.label}</a>)}
       <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email</a>
     </div>
@@ -33,7 +33,7 @@ const experience = (await getExperience()).slice(0, 3);
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2>Selected projects</h2><a href="/projects">All projects →</a></div>
+    <div class="sec-head"><h2>Personal projects</h2><a href="/projects">All personal projects →</a></div>
     <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
   </section>
 

@@ -4,10 +4,10 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../data/queries';
 const projects = await getProjects();
 ---
-<Base title="Projects" description="Things I've built.">
+<Base title="Personal projects" description="Side projects I build outside work.">
   <header class="page-head">
-    <h1>Projects</h1>
-    <p class="lead">Side projects, mostly AI agents and MCP servers. Each one has a write-up, links and screenshots.</p>
+    <h1>Personal projects</h1>
+    <p class="lead">Things I build outside work, mostly AI agents and MCP servers. Each one has a write-up, links and screenshots.</p>
   </header>
   <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
 </Base>

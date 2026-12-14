@@ -15,7 +15,7 @@ export const site = {
   // Umami Cloud website ID (Settings > Websites in cloud.umami.is). Empty = no analytics script.
   umamiId: '4c7ab808-207a-4a27-b8fe-f23def3f4e7c',
   nav: [
-    { label: 'Projects', href: '/projects' },
+    { label: 'Personal projects', href: '/projects' },
     { label: 'Experience', href: '/experience' },
     { label: 'About', href: '/about' },
   ],

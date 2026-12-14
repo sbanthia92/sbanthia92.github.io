@@ -56,6 +56,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - No RSS feed (removed on request). Sitemap integration is kept.
 - No Writing section (removed on request, December 2026): no nav item, home section, pages or collection. Re-add only if asked.
 - No hobbies / "Outside work" section on About (removed on request, December 2026).
+- Side projects are labelled **"Personal projects"** everywhere (nav, page title, home section, back link) to keep them apart from professional work on Experience (owner asked, December 2026). The URL stays `/projects`.
 
 ## Projects on the site
 The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
