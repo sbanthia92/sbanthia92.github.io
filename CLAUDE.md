@@ -21,21 +21,21 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `umamiId`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/site.ts`: name, tagline, nav, social links, `guideRef`, `umamiId`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
 - `src/data/updated.ts`: date of the latest git commit, read at build time; shown in the footer as "Last updated" on every page.
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
   - `projects/*.md`: `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
-- `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar, the contact card (end of every page) and the footer.
+- `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card, shown only at the end of About, on request). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar and the footer.
 - **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set. Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
 - Gallery images link to their full-size file.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
 ## Style
 - The site follows the shared style guide: https://github.com/sbanthia92/Style-guide (read its `CLAUDE.md`). Warm black, one gold accent, Inter (JetBrains Mono for dates and code). **Dark by default, with a light / dark toggle** (owner asked, December 2026). The light tokens and the toggle come from the guide (`ui.css` `:root[data-theme="light"]`, `.theme-toggle`, `theme.js`); never write light overrides in this site.
-- `Base.astro` links the guide's `ui.css`, `theme.js` (in `<head>`, not deferred, so there is no flash) and `reveal.js` from jsDelivr (`@main`), so token changes in the guide reach this site automatically. Do not copy or edit `ui.css` here.
+- `Base.astro` links the guide's `ui.css`, `theme.js` (in `<head>`, not deferred, so there is no flash) and `reveal.js` from jsDelivr, **pinned to a guide commit** (`site.guideRef`). `@main` was dropped because jsDelivr kept serving a stale `ui.css` for over a day after a guide change (the theme toggle showed as an empty grey square). After any guide change, set `guideRef` to the guide's new `main` commit SHA. Do not copy or edit `ui.css` here.
 - Use the guide's components as they are: `.nav`, `.container`, `.btn btn-primary|btn-secondary|btn-ghost`, `.card.hover`, `.tag`, `.eyebrow`, `.lead`, `.reveal`.
 - `src/styles/global.css` holds site layout only (hero, stats, project cards, experience rows, prose, gallery) and uses only the guide's tokens (`var(--surface)`, `var(--s5)`, `var(--r)`, ...). No raw colors, other fonts or radii.
 - Before pushing, run the guide's check and fix every finding: `node <Style-guide clone>/scripts/check.mjs src` (must print "clean").
@@ -66,7 +66,6 @@ The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from
 
 ## Open items
 - Analytics is off until the owner creates the Umami Cloud site and its ID is put in `site.umamiId`.
-- jsDelivr caches `@main` for up to about 12 hours, so guide changes (like the light theme) can take that long to show here.
 - Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
 
 ## Potential next features
