@@ -13,7 +13,7 @@ export const site = {
   // jsDelivr caches @main for days. Bump it to the guide's latest main commit after a guide change.
   guideRef: 'a3213d3b455d9376fd3e0da8e32dd4edcc8d565c',
   // Umami Cloud website ID (Settings > Websites in cloud.umami.is). Empty = no analytics script.
-  umamiId: '',
+  umamiId: '4c7ab808-207a-4a27-b8fe-f23def3f4e7c',
   nav: [
     { label: 'Projects', href: '/projects' },
     { label: 'Experience', href: '/experience' },

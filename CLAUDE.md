@@ -29,7 +29,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
 - `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card, shown only at the end of About, on request). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar and the footer.
-- **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set. Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
+- **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set (live since December 2026; dashboard at cloud.umami.is under the owner's account). Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
 - Gallery images link to their full-size file.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
@@ -65,7 +65,6 @@ The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from
 - **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
-- Analytics is off until the owner creates the Umami Cloud site and its ID is put in `site.umamiId`.
 - Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
 
 ## Potential next features
