@@ -59,10 +59,11 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - Side projects are labelled **"Personal projects"** everywhere (nav, page title, home section, back link) to keep them apart from professional work on Experience (owner asked, December 2026). The URL stays `/projects`.
 
 ## Projects on the site
-The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
+The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request), Five-a-Side Link (`five-a-side-link`, repo `can-you-link-them`). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
 - **The Gaffer**: no Pinecone and no press RAG any more (dropped for licensing); player news comes from Claude's web search and nothing is stored. Season stats come through `fpl-context-mcp` 0.7.x (Postgres). Don't describe it as text-to-SQL. Screenshots are real captures of the Gaffer UI run locally from its repo (`ui/`, `npx vite`); the live site `the-gaffer.io` is blocked in cloud sessions.
 - **fpl-context-mcp**: current versions read the public FPL API directly, with no database and nine tools. The Gaffer still pins an older database-backed version.
 - **Second Read**: cover is the repo's `docs/demo.gif` (in `public/projects/second-read/`). Its card links straight to its own site, https://shubhambanthia.com/second-read/ (via `href`); the `/projects/second-read` page still exists.
+- **Five-a-Side Link**: daily football teammate-chain puzzle; offline, no backend. Images are the owner's own phone screenshots (cropped to the top of the screen). No live-site link yet: the repo names no domain, so add it once the owner confirms the URL.
 - **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
 
 ## Open items
