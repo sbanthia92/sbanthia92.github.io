@@ -21,7 +21,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `guideRef`, `umamiId`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/site.ts`: name, tagline, nav, social links, `guideRef`, `cfBeaconToken`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
 - `src/data/updated.ts`: date of the latest git commit, read at build time; shown in the footer as "Last updated" on every page.
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
@@ -29,7 +29,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
 - `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card, shown only at the end of About, on request). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar and the footer.
-- **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set (live since December 2026; dashboard at cloud.umami.is under the owner's account). Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
+- **Analytics**: Cloudflare Web Analytics (free, no cookies, private dashboard in the owner's Cloudflare account). The beacon is only added when `site.cfBeaconToken` is set. Added manually (JS snippet), not by Cloudflare's automatic setup, because the DNS records must stay DNS only. Second Read (`/second-read/`, own repo) carries the same token, so its pages show in the same dashboard. It replaced Umami (December 2026) because Umami's free plan allows too few sites for the owner's other projects. Trade-off: no average time on site.
 - Gallery images link to their full-size file.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
