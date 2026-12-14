@@ -10,6 +10,7 @@ gallery:
   - { src: ../../assets/projects/five-a-side-link/puzzle.jpg, alt: "A new Five-a-Side Link puzzle with three empty player slots between Emmanuel Adebayor and Arda Güler", caption: "Fill the three slots between the start and end players." }
   - { src: ../../assets/projects/five-a-side-link/solved.jpg, alt: "The solved puzzle with each link showing its club and season, and three stars", caption: "Each link shows the club and season that connects the two players." }
 links:
+  - { label: Play, url: "https://fiveasidelink.com" }
   - { label: Source, url: "https://github.com/sbanthia92/can-you-link-them" }
 ---
 A free, ad-free daily football puzzle in the spirit of Wordle. Everyone gets the same two players each day. Fill in the three players between them so that each one played for the same club, in the same season, as the one before.
