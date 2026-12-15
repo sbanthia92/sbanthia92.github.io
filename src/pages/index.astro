@@ -20,7 +20,7 @@ const experience = (await getExperience()).slice(0, 3);
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2>Highlights</h2><a href="/experience">Experience →</a></div>
+    <div class="sec-head"><h2>Highlights</h2><a href="/experience">Professional experience →</a></div>
     <div class="stats">
       {highlights.map((h) => (
         <div class="card stat reveal">
@@ -33,12 +33,12 @@ const experience = (await getExperience()).slice(0, 3);
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2>Personal projects</h2><a href="/projects">All personal projects →</a></div>
-    <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    <div class="sec-head"><h2>Professional experience</h2><a href="/experience">Full history →</a></div>
+    <ExperienceList items={experience} showHighlights={false} />
   </section>
 
   <section class="block">
-    <div class="sec-head"><h2>Experience</h2><a href="/experience">Full history →</a></div>
-    <ExperienceList items={experience} showHighlights={false} />
+    <div class="sec-head"><h2>Personal projects</h2><a href="/projects">All personal projects →</a></div>
+    <div class="projects">{projects.map((p) => <ProjectCard project={p} />)}</div>
   </section>
 </Base>
