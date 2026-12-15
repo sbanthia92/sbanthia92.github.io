@@ -32,12 +32,13 @@ export const skills = [
   { group: 'Cloud & DevOps', items: 'AWS (Security Guardian certified), OCI, GCP/GKE, Kubernetes, Docker, Terraform, CI/CD' },
 ];
 
-// Headline numbers shown on the home page, biggest impact first. All from the public resume.
+// Headline numbers shown on the home page, biggest impact first. From the public resume, but
+// as percentages or rounded (no raw counts or dollar figures); see CLAUDE.md content rules.
 export const highlights = [
-  { stat: '$2.5M / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
+  { stat: 'Millions / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
   { stat: '+40%', label: 'conversion on AWS account sign-up after moving it off a legacy backend, with 55% lower latency', where: 'Amazon' },
-  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell from 6 to 1', where: 'Oracle' },
-  { stat: '120 → 25', label: 'high-severity tickets per week after a DevSecOps overhaul; deploy cycles 45 → 10 days', where: 'Amazon' },
-  { stat: '3 weeks → 1', label: 'to finalize a store planogram, on a service that became the blueprint for hundreds of microservices', where: 'Amazon' },
+  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell by over 80%', where: 'Oracle' },
+  { stat: '−80%', label: 'high-severity tickets after a DevSecOps overhaul; deploy cycles 78% shorter', where: 'Amazon' },
+  { stat: '−65%', label: 'time to finalize a store planogram, on a service that became the blueprint for hundreds of microservices', where: 'Amazon' },
   { stat: '−97%', label: 'P99 latency on OCI infrastructure APIs, and CI builds 70% faster', where: 'Oracle' },
 ];
