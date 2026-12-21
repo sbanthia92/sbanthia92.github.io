@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// One markdown file per project. Drop screenshots in src/assets/projects/<slug>/
+// One markdown file per project. The page is built from `sections`: each is a heading,
+// a one-line intro and a grid of tiles, the same layout as shubhambanthia.com/second-read. Drop screenshots in src/assets/projects/<slug>/
 // and reference them relatively from frontmatter.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -18,8 +19,33 @@ const projects = defineCollection({
       coverSrc: z.string().optional(), // public path for an animated cover (GIF), served as-is; used when there is no cover
       coverAlt: z.string().default(''),
       coverFit: z.enum(['cover', 'contain']).default('cover'), // contain = show whole image on cards, no cropping
-      gallery: z.array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() })).default([]),
-      links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+      logo: image().optional(), // small square mark above the headline and on the card
+      headline: z.string().optional(), // page h1; falls back to the title
+      status: z.string().optional(), // gold tag above the headline
+      intro: z.string().optional(), // lead paragraph; falls back to the summary
+      heroImage: image().optional(), // large image under the buttons; falls back to the cover
+      heroAlt: z.string().optional(),
+      sections: z.array(z.object({
+        id: z.string(),
+        title: z.string(),
+        intro: z.string().optional(),
+        cols: z.union([z.literal(2), z.literal(3), z.literal(4)]).default(2),
+        tiles: z.array(z.object({
+          title: z.string(),
+          badge: z.string().optional(), // gold tag beside the title
+          text: z.string().optional(),
+          items: z.array(z.string()).default([]),
+          label: z.string().optional(), // small tag above the example
+          quote: z.string().optional(),
+          example: z.string().optional(),
+          code: z.array(z.string()).default([]), // each gets a Copy button
+          note: z.string().optional(), // muted line after the code
+          image: image().optional(),
+          alt: z.string().default(''),
+          href: z.string().optional(), // makes the whole tile a link
+        })),
+      })).default([]),
+      links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     }),
 });
 

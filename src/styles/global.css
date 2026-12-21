@@ -98,26 +98,48 @@
 .pair h3 { margin: 0; font-size: 16px; }
 .pair p { margin: 0; color: var(--muted); }
 
-/* ---------- Project pages ---------- */
-.prose { max-width: 720px; }
-.page-cover { width: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); margin: var(--s2) 0 var(--s6); }
-.page-cover-anim { max-width: 900px; }
-.linkrow { margin: var(--s5) 0 var(--s2); }
-.gallery { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin: var(--s7) 0 0; }
-.gallery figure { margin: 0; }
-.gallery a { display: block; }
-.gallery img { border: 1px solid var(--line); border-radius: var(--r); }
-.gallery figcaption { color: var(--muted); font-size: 14px; margin-top: var(--s2); }
+/* ---------- Project pages (same layout as shubhambanthia.com/second-read) ---------- */
+.with-logo { display: flex; align-items: center; gap: var(--s3); }
+.logo { width: 28px; height: 28px; flex: none; object-fit: contain; border-radius: var(--r-sm); }
 
-.md { color: var(--ink); }
-.md h2 { font-size: 24px; margin: var(--s7) 0 var(--s3); }
-.md h3 { margin: var(--s6) 0 var(--s2); }
-.md ul, .md ol { padding-left: var(--s5); margin: 0 0 var(--s4); }
-.md li { margin-bottom: var(--s2); }
-.md li::marker { color: var(--muted); }
-.md strong { font-weight: 650; }
-.md blockquote { margin: var(--s5) 0; padding-left: var(--s4); border-left: 3px solid var(--accent); color: var(--muted); }
-.md img { border: 1px solid var(--line); border-radius: var(--r); margin: var(--s5) 0; }
+.product-hero { padding: var(--s7) 0 var(--s6); }
+.product-hero .product-name { margin: 0 0 var(--s4); font-weight: 650; }
+.product-hero .product-name .logo { width: 44px; height: 44px; }
+.product-hero h1 { max-width: 20ch; margin-top: var(--s4); }
+.product-hero .lead { max-width: 60ch; margin-bottom: var(--s5); }
+
+.hero-frame { margin: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); }
+.hero-frame img { width: 100%; }
+
+.product-section { padding: var(--s8) 0 0; scroll-margin-top: var(--s7); }
+.product-section h2 { margin-bottom: var(--s2); color: var(--accent); }
+.product-section .subhead { margin: 0 0 var(--s5); max-width: 60ch; }
+
+.tiles { display: grid; gap: var(--s4); grid-template-columns: 1fr; }
+.tile { display: flex; flex-direction: column; min-width: 0; color: var(--ink); }
+.tile:hover { text-decoration: none; }
+.tile h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.tile > p { color: var(--muted); }
+.tile > :last-child { margin-bottom: 0; }
+.tile ul { margin: 0 0 var(--s3); padding-left: var(--s5); color: var(--muted); }
+.tile li + li { margin-top: var(--s1); }
+a.tile h3 { color: var(--accent); }
+.tile-img { display: block; margin-top: auto; }
+.tile-img img { width: 100%; border: 1px solid var(--line); border-radius: var(--r); }
+
+.finding { border-top: 1px solid var(--line); padding-top: var(--s4); font-size: 15px; }
+.finding blockquote { margin: var(--s3) 0; padding-left: var(--s3); border-left: 2px solid var(--line-strong); }
+.finding p { margin: var(--s3) 0 0; }
+
+.tile .code { margin-bottom: var(--s3); }
+.tile .code .copy { display: flex; min-height: 32px; margin: 0 0 var(--s2) auto; padding: 0 var(--s3); font-size: 13px; }
+.tile .code pre { margin: 0; font-size: 13px; }
+
+@media (min-width: 720px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tiles.cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 900px) { .tiles.cols-3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }

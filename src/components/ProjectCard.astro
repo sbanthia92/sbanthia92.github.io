@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, summary, tags, cover, coverSrc, coverAlt, coverFit, href } = project.data;
+const { title, summary, tags, cover, coverSrc, coverAlt, coverFit, href, logo } = project.data;
 ---
 <a class="card hover project reveal" href={href ?? `/projects/${project.id}`}>
   <div class={`thumb ${coverFit}`}>
@@ -12,7 +12,7 @@ const { title, summary, tags, cover, coverSrc, coverAlt, coverFit, href } = proj
       : <span>{title}</span>}
   </div>
   <div class="body">
-    <h3>{title}{href && ' ↗'}</h3>
+    <h3 class="with-logo">{logo && <Image class="logo" src={logo} alt="" width={56} height={56} />}<span>{title}{href && ' ↗'}</span></h3>
     <p>{summary}</p>
     <div class="tags">{tags.slice(0, 5).map((t) => <span class="tag">{t}</span>)}</div>
   </div>

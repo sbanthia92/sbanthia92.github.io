@@ -1,26 +1,41 @@
 ---
 title: Five-a-Side Link
-summary: Daily football puzzle. Link two famous players through three club teammates, then share your score.
+summary: Daily football puzzle. Link two famous players through two or three club teammates, then share your score.
 order: 5
 tags: [TypeScript, Vite, Wikidata, Cloudflare, Offline-first]
-cover: ../../assets/projects/five-a-side-link/solved.jpg
-coverFit: contain
-coverAlt: A solved Five-a-Side Link puzzle linking Emmanuel Adebayor to Arda Güler through Real Madrid teammates
-gallery:
-  - { src: ../../assets/projects/five-a-side-link/puzzle.jpg, alt: "A new Five-a-Side Link puzzle with three empty player slots between Emmanuel Adebayor and Arda Güler", caption: "Fill the three slots between the start and end players." }
-  - { src: ../../assets/projects/five-a-side-link/solved.jpg, alt: "The solved puzzle with each link showing its club and season, and three stars", caption: "Each link shows the club and season that connects the two players." }
+logo: ../../assets/projects/five-a-side-link/logo.svg
+cover: ../../assets/projects/five-a-side-link/cover.png
+coverAlt: "Five-a-Side Link logo, a 5 drawn as one link, with the line: link two footballers through two or three club teammates"
+status: Free · No ads · No account
+headline: Link two footballers in one daily puzzle.
+intro: Everyone gets the same two players each day. Fill in two or three players between them, so that each one played for the same club, in the same season, as the one before.
 links:
-  - { label: Play, url: "https://fiveasidelink.com" }
+  - { label: Play today's puzzle, url: "https://fiveasidelink.com" }
   - { label: Source, url: "https://github.com/sbanthia92/can-you-link-them" }
+sections:
+  - id: play
+    title: How it plays
+    intro: One match-up a day, from kick-off to full time.
+    cols: 4
+    tiles:
+      - { title: Get the pair, text: "A new start and end player every day at midnight.", image: ../../assets/projects/five-a-side-link/start.webp, alt: "A new puzzle linking André Onana to Florian Wirtz" }
+      - { title: Pick teammates, text: "Search about 12,000 players from the top five leagues.", image: ../../assets/projects/five-a-side-link/search.webp, alt: "Searching for Mbappé while filling the second slot" }
+      - { title: One yellow card, text: "One wrong try is allowed. The second is a red card.", image: ../../assets/projects/five-a-side-link/yellow-card.webp, alt: "A yellow card pop-up showing which link was right and which were wrong" }
+      - { title: Share your stars, text: "A clean win gets three stars. Find the shortest link too.", image: ../../assets/projects/five-a-side-link/solved.webp, alt: "The solved puzzle: Onana, Lukaku, Salah, Wirtz, with clubs and seasons" }
+  - id: rules
+    title: The rules
+    intro: Every link is a sure yes or no.
+    cols: 3
+    tiles:
+      - { title: What counts, text: "Two players who appeared for the same club in the same season, in the top five European leagues, from 2010-11 on." }
+      - { title: What doesn't, text: "National teams and friendlies. Unsure pairs are settled before launch or left out." }
+      - { title: Stars, text: "Three for a clean win. The hint costs one star and so does the yellow card." }
+  - id: under-the-hood
+    title: Under the hood
+    intro: The whole game runs on your device.
+    cols: 3
+    tiles:
+      - { title: No backend, text: "No accounts and no live AI. The game works offline after one visit, and your stats stay on your device." }
+      - { title: Fresh data, text: "Squad lists are rebuilt every week, and a job checks that upcoming puzzles still work." }
+      - { title: Build plan, text: "One shared TypeScript engine builds the teammate links and checks every answer.", href: "https://github.com/sbanthia92/can-you-link-them/blob/main/docs/plan.md" }
 ---
-A free, ad-free daily football puzzle in the spirit of Wordle. Everyone gets the same two players each day. Fill in the three players between them so that each one played for the same club, in the same season, as the one before.
-
-- **One puzzle a day**, the same for everyone, with a share card for the group chat.
-- **One hint and one lifeline.** A first-try win with no help gets three stars.
-- **Search over about 12,000 players**, so the search box never gives the answer away.
-
-## How it works
-
-The game runs fully on the device: no backend, no accounts and no live AI. A shared TypeScript engine builds the teammate links from a small data pack (who appeared for each club in each season, top five leagues since 2010-11) and checks every link on submit.
-
-The data pack is built offline from Wikidata and season player lists. A weekly job refreshes it and checks that upcoming puzzles still work, and the game picks up the new pack in the background. Every link is a sure yes or no; unsure pairs are settled before launch or left out. The web app ships first, with an iOS app planned on the same engine.

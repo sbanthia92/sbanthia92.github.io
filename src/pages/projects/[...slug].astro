@@ -9,23 +9,79 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const hero = d.heroImage ?? d.cover;
+const heroAlt = d.heroAlt ?? d.coverAlt;
+const external = (url: string) => /^https?:/.test(url);
 ---
 <Base title={d.title} description={d.summary}>
-  <header class="page-head prose">
+  <header class="product-hero">
     <a class="back" href="/projects">← Personal projects</a>
-    <h1>{d.title}</h1>
-    <p class="lead">{d.summary}</p>
-    <div class="tags" style="margin-top: var(--s4)">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+    <p class="product-name with-logo">{d.logo && <Image class="logo" src={d.logo} alt="" width={88} height={88} />}{d.title}</p>
+    {d.status && <span class="tag gold">{d.status}</span>}
+    <h1>{d.headline ?? d.title}</h1>
+    <p class="lead">{d.intro ?? d.summary}</p>
     {d.links.length > 0 && (
-      <div class="row linkrow">{d.links.map((l, i) => <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={l.url}>{l.label} ↗</a>)}</div>
+      <div class="row">{d.links.map((l, i) => <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={l.url}>{l.label}{external(l.url) && ' ↗'}</a>)}</div>
     )}
   </header>
-  {d.cover && <Image class="page-cover" src={d.cover} alt={d.coverAlt} widths={[800, 1400]} sizes="(max-width:1080px) 100vw, 1032px" />}
-  {!d.cover && d.coverSrc && <img class="page-cover page-cover-anim" src={d.coverSrc} alt={d.coverAlt} />}
-  <article class="prose md"><Content /></article>
-  {d.gallery.length > 0 && (
-    <div class="gallery">{d.gallery.map((g) => (
-      <figure class="reveal"><a href={g.src.src} aria-label={`Open full size: ${g.alt}`}><Image src={g.src} alt={g.alt} widths={[600, 1000]} sizes="(max-width:700px) 100vw, 520px" /></a>{g.caption && <figcaption>{g.caption}</figcaption>}</figure>
-    ))}</div>
+
+  {(hero || d.coverSrc) && (
+    <figure class="hero-frame reveal">
+      {hero ? <Image src={hero} alt={heroAlt} widths={[800, 1400, 2064]} sizes="(max-width:1080px) 100vw, 1032px" />
+        : <img src={d.coverSrc} alt={heroAlt} />}
+    </figure>
   )}
+
+  {d.sections.map((s) => (
+    <section class="product-section" id={s.id}>
+      <h2>{s.title}</h2>
+      {s.intro && <p class="subhead">{s.intro}</p>}
+      <div class={`tiles cols-${s.cols}`}>
+        {s.tiles.map((t) => {
+          const Tile = t.href ? 'a' : 'article';
+          return (
+            <Tile class:list={['card', 'tile', 'reveal', { hover: t.href }]} href={t.href}>
+              <h3>{t.title}{t.badge && <span class="tag gold">{t.badge}</span>}</h3>
+              {t.text && <p>{t.text}</p>}
+              {t.items.length > 0 && <ul>{t.items.map((i) => <li>{i}</li>)}</ul>}
+              {(t.quote || t.example) && (
+                <div class="finding">
+                  {t.label && <span class="tag">{t.label}</span>}
+                  {t.quote && <blockquote>{t.quote}</blockquote>}
+                  {t.example && <p>{t.example}</p>}
+                </div>
+              )}
+              {t.code.map((c) => (
+                <div class="code"><button class="btn btn-secondary copy" type="button">Copy</button><pre><code>{c}</code></pre></div>
+              ))}
+              {t.note && <p>{t.note}</p>}
+              {t.image && (t.href
+                ? <span class="tile-img"><Image src={t.image} alt={t.alt} widths={[480, 960]} sizes="(max-width:720px) 100vw, 480px" /></span>
+                : <a class="tile-img" href={t.image.src} aria-label={`Open full size: ${t.alt}`}><Image src={t.image} alt={t.alt} widths={[480, 960]} sizes="(max-width:720px) 100vw, 480px" /></a>)}
+            </Tile>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <article class="prose"><Content /></article>
 </Base>
+
+<script>
+  // Copy buttons: copy the code block next to the button.
+  document.querySelectorAll<HTMLButtonElement>('.copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.parentElement?.querySelector('code')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Press Ctrl+C';
+        const code = btn.parentElement?.querySelector('code');
+        if (code) getSelection()?.selectAllChildren(code);
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    });
+  });
+</script>
