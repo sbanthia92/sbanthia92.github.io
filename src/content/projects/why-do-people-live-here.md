@@ -15,11 +15,15 @@ links:
   - { label: Source, url: "https://github.com/sbanthia92/why-do-people-live-here" }
 sections:
   - id: posts
-    title: Recent posts
-    intro: Opening lines, copied word for word from the account.
-    cols: 3
+    title: A post, up close
+    intro: Yakutat, Alaska, posted December 21, 2026.
     tiles:
-      - { title: "Yakutat, Alaska", quote: "No road reaches it, yet it's called the world's smallest community with daily jet service.", href: "https://x.com/WhyLiveHereX/status/2135060025509060818" }
+      - { title: The story, text: "A hook, a couple of figures, the history and a question.", image: ../../assets/projects/why-do-people-live-here/post-yakutat.webp, alt: "The Yakutat post on X: no road reaches it, yet it's called the world's smallest community with daily jet service" }
+      - { title: The photos, text: "Up to three photos of the place, when free ones exist.", image: ../../assets/projects/why-do-people-live-here/photo-yakutat.webp, alt: "A glacier meeting the sea below snowy mountains, one of the photos on the Yakutat post" }
+  - id: more-posts
+    title: More posts
+    intro: Opening lines, copied word for word from the account.
+    tiles:
       - { title: Palmerston Island, quote: "Palmerston Island, a coral atoll in the Cook Islands with no airport, no shop and no safe entry for large ships.", href: "https://x.com/WhyLiveHereX/status/2133338717410750593" }
       - { title: "Supai, Arizona", quote: "Supai, Arizona, sits on the floor of the Grand Canyon, 8 miles from the nearest road. Its mail still arrives by mule.", href: "https://x.com/WhyLiveHereX/status/2132277814879457480" }
   - id: maps
