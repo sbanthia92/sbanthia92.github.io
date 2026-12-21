@@ -25,19 +25,20 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - `src/data/updated.ts`: date of the latest git commit, read at build time; shown in the footer as "Last updated" on every page.
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
-  - `projects/*.md`: `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, gallery[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
+  - `projects/*.md`: frontmatter only, no body. `title, summary, order, featured, draft, href, tags, cover, coverSrc, coverAlt, coverFit, logo, status, headline, intro, heroImage, heroAlt, sections[], links[]`. Page at `/projects/<file-name>`; set `href` to send the card to an external site instead (the card title gets a ↗). The first link renders as the primary (gold) button. `coverSrc` is a `public/` path for an animated GIF cover that Astro can't optimize (Second Read's demo GIF is too big for sharp); use `cover` for everything else.
+  - **Product pages all follow the Second Read site's layout** (owner asked, December 2026): logo and name, gold `status` tag, `headline`, `intro`, buttons, a large framed image, then `sections`. Each section is a gold heading, a one-line `intro` and a grid of `tiles` (`cols` 2, 3 or 4). A tile takes `title, badge, text, items[], label, quote, example, code[] (with a Copy button), note, image, alt, href` (`href` makes the whole tile a link). End with an "Under the hood" section. Keep new projects in this shape.
   - `experience/*.md`: `role, company, url, start (YYYY-MM), end (omit = present), location, summary, highlights[], tags, draft`. Sorted newest first by `start`.
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
 - `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card, shown only at the end of About, on request). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar and the footer.
 - **Analytics**: Umami Cloud (free hobby plan, no cookies, dashboard is private). The script is only added when `site.umamiId` is set (live since December 2026; dashboard at cloud.umami.is under the owner's account). Chosen because it shows visitors, average visit time and per-page views; Cloudflare Web Analytics and GoatCounter have no visit time.
-- Gallery images link to their full-size file.
+- Tile images link to their full-size file, unless the tile itself is a link.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
 ## Style
 - The site follows the shared style guide: https://github.com/sbanthia92/Style-guide (read its `CLAUDE.md`). Warm black, one gold accent, Inter (JetBrains Mono for dates and code). **Dark by default, with a light / dark toggle** (owner asked, December 2026). The light tokens and the toggle come from the guide (`ui.css` `:root[data-theme="light"]`, `.theme-toggle`, `theme.js`); never write light overrides in this site.
 - `Base.astro` links the guide's `ui.css`, `theme.js` (in `<head>`, not deferred, so there is no flash) and `reveal.js` from jsDelivr, **pinned to a guide commit** (`site.guideRef`). `@main` was dropped because jsDelivr kept serving a stale `ui.css` for over a day after a guide change (the theme toggle showed as an empty grey square). After any guide change, set `guideRef` to the guide's new `main` commit SHA. Do not copy or edit `ui.css` here.
 - Use the guide's components as they are: `.nav`, `.container`, `.btn btn-primary|btn-secondary|btn-ghost`, `.card.hover`, `.tag`, `.eyebrow`, `.lead`, `.reveal`.
-- `src/styles/global.css` holds site layout only (hero, stats, project cards, experience rows, prose, gallery) and uses only the guide's tokens (`var(--surface)`, `var(--s5)`, `var(--r)`, ...). No raw colors, other fonts or radii.
+- `src/styles/global.css` holds site layout only (hero, stats, project cards, experience rows, product pages) and uses only the guide's tokens (`var(--surface)`, `var(--s5)`, `var(--r)`, ...). No raw colors, other fonts or radii.
 - Before pushing, run the guide's check and fix every finding: `node <Style-guide clone>/scripts/check.mjs src` (must print "clean").
 - Avoid class names that collide with `ui.css` or with `coverFit` values (`cover`, `contain`): the page cover image is `.page-cover` for that reason. `ui.css` also defines `.num`, `.grid`, `.card`, `.note`, `.tabs`.
 - jsDelivr is blocked in cloud sessions. For local screenshots, route `cdn.jsdelivr.net` to a clone of the Style-guide repo in Playwright.
@@ -45,7 +46,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 ## Images and screenshots
 - Screenshots are real captures, cropped to the important region so text is legible (crop with Pillow; keep the full-resolution original out of the repo).
 - Card covers are shown 16:9, cropped to top-left. Very wide images get cut off on cards, so set `coverFit: contain` in frontmatter to show the whole image, or crop closer to 16:9.
-- Gallery images display at natural size; low-resolution phone screenshots stay soft rather than being stretched.
+- Tile images are shown small (about 480px wide on desktop), so capture them at a narrow viewport to keep the text readable.
 
 ## Content rules
 - Highlights, skills and education use only facts from the public resume: the Google Doc `Shubham_Banthia_Resume` in the owner's Drive (last synced December 2026).
@@ -61,11 +62,11 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 
 ## Projects on the site
 The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from Review Desk), Why Do People Live Here? (repo made public on request), Five-a-Side Link (`five-a-side-link`, repo `can-you-link-them`). `fpl-context-mcp` is the correct repo name (formerly `sports-context-mcp`).
-- **The Gaffer**: no Pinecone and no press RAG any more (dropped for licensing); player news comes from Claude's web search and nothing is stored. Season stats come through `fpl-context-mcp` 0.7.x (Postgres). Don't describe it as text-to-SQL. Screenshots are real captures of the Gaffer UI run locally from its repo (`ui/`, `npx vite`); the live site `the-gaffer.io` is blocked in cloud sessions.
+- **The Gaffer**: no Pinecone and no press RAG any more (dropped for licensing); player news comes from Claude's web search and nothing is stored. Season stats come through `fpl-context-mcp` 0.7.x (Postgres). Don't describe it as text-to-SQL. It has no sign-in (Google sign-in was removed in 0.114) and no odds data. Screenshots are real captures of the Gaffer UI run locally from its repo (`ui/`, `npx vite`), last taken at version 0.115; the live site `the-gaffer.io` is blocked in cloud sessions.
 - **fpl-context-mcp**: current versions read the public FPL API directly, with no database and nine tools. The Gaffer still pins an older database-backed version.
 - **Second Read**: cover is the repo's `docs/demo.gif` (in `public/projects/second-read/`). Its card links straight to its own site, https://shubhambanthia.com/second-read/ (via `href`); the `/projects/second-read` page still exists.
-- **Five-a-Side Link**: daily football teammate-chain puzzle; offline, no backend. Images are the owner's own phone screenshots (cropped to the top of the screen). Live at https://fiveasidelink.com (owner confirmed); the first link is "Play".
-- **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). Re-copy it if the repo's branding changes.
+- **Five-a-Side Link**: daily football teammate-chain puzzle; offline, no backend. The rule is 2 or 3 players in between. Images come from its repo: phone screens cropped from `apps/web/appstore/screenshots/`, cover from `apps/web/public/og.png`, logo from `apps/web/public/icons/logo.svg`. Re-copy them if the game's look changes. Live at https://fiveasidelink.com (owner confirmed); the first link is "Play".
+- **Why Do People Live Here?**: banner is the repo's `assets/banner.png` (dark map with red, orange and yellow dots). The logo is `assets/profile-picture.png`. Re-copy both if the repo's branding changes. Map cards are drawn with the repo's own `render_map_card`. The Yakutat post and photo are cropped from the owner's phone screenshots (X blocks cloud sessions, so ask for new ones). Posts quoted on the page come from `posts.jsonl` on the repo's `data` branch.
 
 ## Open items
 - Second Read's GIF opens on an almost empty terminal for its first few seconds, so the card looks dark at first.
@@ -83,7 +84,7 @@ Ideas, roughly by value for effort. Move an item to "Structure" above once built
 9. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
 10. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
 11. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
-12. **Mobile and performance pass**: check all pages at phone width, lazy-load gallery, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
+12. **Mobile and performance pass**: check all pages at phone width, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
 
 ## Commits
 Commit messages end with the Co-Authored-By line for Claude. Work directly on `main`; each push deploys.
