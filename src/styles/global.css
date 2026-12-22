@@ -45,10 +45,11 @@
 .contact p:not(.eyebrow) { color: var(--muted); max-width: 60ch; margin: 0 0 var(--s5); }
 
 /* ---------- Page heads ---------- */
-.hero { display: grid; grid-template-columns: 1fr 340px; gap: var(--s7); align-items: center; padding: var(--s8) 0 var(--s7); }
-.hero h1 { margin-bottom: var(--s4); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; text-wrap: balance; }
-.hero .lead { max-width: 48ch; margin-bottom: var(--s6); }
-.hero-photo { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.hero { padding: var(--s8) 0 var(--s7); text-align: center; }
+.hero-photo { display: block; width: 200px; height: 200px; margin: 0 auto var(--s5); border-radius: 50%; }
+.hero h1 { max-width: 26ch; margin: 0 auto var(--s4); font-size: clamp(28px, 4vw, 40px); line-height: 1.15; text-wrap: balance; }
+.hero .lead { max-width: 48ch; margin: 0 auto var(--s6); }
+.hero .row { justify-content: center; }
 
 .page-head { padding: var(--s7) 0 var(--s6); }
 .page-head h1 { margin-bottom: var(--s3); }
@@ -63,7 +64,7 @@
 .sec-head a { font-size: 14px; }
 
 /* ---------- Highlights ---------- */
-.stats { display: grid; gap: var(--s4); grid-template-columns: repeat(2, 1fr); }
+.stats { display: grid; gap: var(--s4); grid-template-columns: repeat(3, 1fr); }
 .stat { display: flex; flex-direction: column; gap: var(--s2); }
 .stat h3 { margin: 0; }
 .stat p { margin: 0; flex: 1; color: var(--muted); font-size: 15px; line-height: 1.5; }
@@ -143,9 +144,10 @@ a.tile h3 { color: var(--accent); }
 @media (min-width: 900px) { .tiles.cols-3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* ---------- Small screens ---------- */
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 700px) {
   .projects, .stats { grid-template-columns: 1fr; }
   .job, .pair { grid-template-columns: 1fr; gap: var(--s1); }
-  .hero { grid-template-columns: 1fr; gap: var(--s6); padding: var(--s7) 0 var(--s6); }
+  .hero { padding: var(--s7) 0 var(--s6); }
   .nav-inner { flex-wrap: wrap; padding-top: var(--s2); padding-bottom: var(--s2); }
 }

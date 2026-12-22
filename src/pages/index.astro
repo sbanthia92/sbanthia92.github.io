@@ -11,16 +11,14 @@ const experience = (await getExperience()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
-    <div class="hero-text">
-      <h1>{site.tagline}</h1>
-      <p class="lead">10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents.</p>
-      <div class="row">
-        <a class="btn btn-primary" href="/projects">See personal projects</a>
-        {site.social.map((s) => <a class="btn btn-secondary" href={s.url}>{s.label}</a>)}
-        <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email</a>
-      </div>
+    <Image class="hero-photo" src={photo} alt="Shubham Banthia by a mountain lake" width={200} height={200} densities={[1, 2]} quality={85} loading="eager" />
+    <h1>{site.tagline}</h1>
+    <p class="lead">10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="/projects">See personal projects</a>
+      {site.social.map((s) => <a class="btn btn-secondary" href={s.url}>{s.label}</a>)}
+      <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email</a>
     </div>
-    <Image class="hero-photo" src={photo} alt="Shubham Banthia by a mountain lake" widths={[340, 484]} sizes="(max-width: 700px) 100vw, 340px" quality={85} loading="eager" />
   </section>
 
   <section class="block">

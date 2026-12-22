@@ -38,6 +38,8 @@ export const skills = [
 export const highlights = [
   { where: 'Oracle', title: 'An AI agent for safer operations', text: 'Turns plain-English requests into safe commands and asks a human before anything risky. Used by 100+ engineers.' },
   { where: 'Amazon', title: 'Phone verification for AWS', text: 'Brought it in-house and rolled it out country by country, without a single rollback. It saves millions a year.' },
+  { where: 'Amazon', title: 'A blueprint for other teams', text: "Architected Physical Stores' first native AWS service. It became the blueprint for hundreds of microservices." },
+  { where: 'Oracle', title: 'Automated architecture reviews', text: 'Built an AI skill that runs architecture reviews end to end. It saves up to 3 days per review.' },
   { where: 'Amazon', title: 'AWS account sign-up', text: 'Led the move off a legacy backend. Sign-up got faster, and conversion went up 40%.' },
   { where: 'Harness', title: 'GitOps, from zero to one', text: 'Built core modules of a new product from scratch and helped bring on its first external customers.' },
 ];
