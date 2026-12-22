@@ -56,7 +56,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The non-root fix, workflow restart script and AI code review stories are placed under the AWS hardware validation (Vetting) role (the doc says "previous team" and mentions SWF, which Vetting uses); the owner has not confirmed this.
 - Do not publish phone number or city.
 - Tone is relaxed and plain, not a slogan. Home page intro: headline `site.tagline` ("I ship software by day and get paged by a tiny human at night."), then "10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents." (owner asked for "10+", December 2026; use it on every page and in the preview image), all centered under a round photo of the owner (layout picked by the owner; `src/assets/shubham.jpg`, cropped to leave out another person, location data removed). No "Staff-level software engineer" in the home page intro (removed on request). The name in the nav is larger and gold (`global.css`), on request.
-- **Highlights** are six cards with a plain title for what was built and at most one number each. The owner found the earlier percentage tiles too much.
+- **Highlights** are six cards with a plain title for what was built and at most one number each, two of them from AWS hardware validation (owner asked, December 2026). The owner found the earlier percentage tiles too much.
 - No RSS feed (removed on request). Sitemap integration is kept.
 - No Writing section (removed on request, December 2026): no nav item, home section, pages or collection. Re-add only if asked.
 - No hobbies / "Outside work" section on About (removed on request, December 2026).
