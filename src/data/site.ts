@@ -12,8 +12,8 @@ export const site = {
   // Style-guide commit that ui.css, theme.js and reveal.js load from (jsDelivr). Pinned because
   // jsDelivr caches @main for days. Bump it to the guide's latest main commit after a guide change.
   guideRef: 'a3213d3b455d9376fd3e0da8e32dd4edcc8d565c',
-  // Umami Cloud website ID (Settings > Websites in cloud.umami.is). Empty = no analytics script.
-  umamiId: '4c7ab808-207a-4a27-b8fe-f23def3f4e7c',
+  // Cloudflare Web Analytics site token (Analytics & Logs > Web Analytics). Empty = no analytics script.
+  cfBeaconToken: '8fbdc7758da440cda798b0c48b7cbe8c',
   nav: [
     { label: 'Professional experience', href: '/experience' },
     { label: 'Personal projects', href: '/projects' },
