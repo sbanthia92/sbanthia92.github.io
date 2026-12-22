@@ -34,12 +34,13 @@ export const skills = [
 ];
 
 // Work shown on the home page: a plain title for what was built and at most one number each.
+// Newest first, in the order of the jobs.
 // Facts come from the public resume; see CLAUDE.md content rules.
 export const highlights = [
   { where: 'Oracle', title: 'An AI agent for safer operations', text: 'Turns plain-English requests into safe commands and asks a human before anything risky. Used by 100+ engineers.' },
+  { where: 'Amazon', title: 'A calmer, safer on-call', text: 'Led a DevSecOps overhaul for AWS hardware validation. High-severity tickets fell by about 80%.' },
+  { where: 'Amazon', title: 'Catching problems before release', text: 'Built a pre-production environment across 12 teams for AWS hardware validation, so critical issues surface before customers see them.' },
+  { where: 'Harness', title: 'GitOps, from zero to one', text: 'Built core modules of a new product from scratch and helped bring on its first external customers.' },
   { where: 'Amazon', title: 'Phone verification for AWS', text: 'Brought it in-house and rolled it out country by country, without a single rollback. It saves millions a year.' },
   { where: 'Amazon', title: 'A blueprint for other teams', text: "Architected Physical Stores' first native AWS service. It became the blueprint for hundreds of microservices." },
-  { where: 'Amazon', title: 'Catching problems before release', text: 'Built a pre-production environment across 12 teams for AWS hardware validation, so critical issues surface before customers see them.' },
-  { where: 'Amazon', title: 'A calmer, safer on-call', text: 'Led a DevSecOps overhaul for AWS hardware validation. High-severity tickets fell by about 80%.' },
-  { where: 'Harness', title: 'GitOps, from zero to one', text: 'Built core modules of a new product from scratch and helped bring on its first external customers.' },
 ];
