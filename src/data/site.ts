@@ -3,7 +3,7 @@ export const site = {
   name: 'Shubham Banthia',
   // Home hero, above the headline: who I am, then a light line about me (owner's pick).
   tagline: 'Staff-level software engineer',
-  taglineNote: 'I build AI agents by day and get paged by a tiny human at night.',
+  taglineNote: 'I build stuff by day and get paged by a tiny human at night.',
   description: 'Staff-level software engineer building production AI agents. 10+ years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
