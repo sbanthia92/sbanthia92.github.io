@@ -1,6 +1,6 @@
 // Draws the link preview images (public/og/*.png, 1200x630) and the PNG icons from public/favicon.svg.
 // Run by hand after changing the headline, a cover or the icon: node scripts/og-images.mjs
-// Needs Playwright with Chromium and the Inter font installed; it is not part of the site build.
+// Needs Playwright with Chromium and the Space Grotesk font installed; it is not part of the site build.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -14,23 +14,23 @@ const icon = read('public/favicon.svg').toString();
 
 const css = `
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #121110; color: #efebe6; font-family: Inter; }
-p { color: #a29b92; }
+body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0b1530; color: #f2f4f8; font-family: "Space Grotesk"; }
+p { color: #9aa6bf; }
 .home { height: 630px; padding: 72px 80px; display: flex; flex-direction: column; }
 .home .role { font-size: 30px; font-weight: 500; }
 .home h1 { margin-top: 14px; font-size: 104px; line-height: 1.05; letter-spacing: -.035em; }
 .home .headline { margin-top: 34px; font-size: 44px; font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
-.home .headline b { display: block; color: #e0b84a; font-weight: 600; }
-.home .foot { margin-top: auto; display: flex; align-items: center; gap: 20px; font-size: 28px; color: #a29b92; }
+.home .headline b { display: block; color: #ff8a3d; font-weight: 600; }
+.home .foot { margin-top: auto; display: flex; align-items: center; gap: 20px; font-size: 28px; color: #9aa6bf; }
 .home .foot svg { width: 60px; height: 60px; }
-.frame { position: absolute; border: 2px solid #3b3632; border-radius: 20px; overflow: hidden; }
+.frame { position: absolute; border: 2px solid #2b3b5e; border-radius: 20px; overflow: hidden; }
 img { display: block; }
 `;
 
 const pages = {
   // Used by every page without its own image. Keep in step with the hero in src/pages/index.astro.
   home: `<div class="home"><p class="role">Staff-level software engineer</p><h1>Shubham Banthia</h1>
-    <div class="headline">10 years of distributed systems at Amazon, Oracle and Harness.<b>Now building production AI agents.</b></div>
+    <div class="headline">10+ years of distributed systems at Amazon, Oracle and Harness.<b>Now building production AI agents.</b></div>
     <div class="foot">${icon}shubhambanthia.com</div></div>`,
   // The rest are named after the project file, e.g. gaffer.png for /projects/gaffer.
   gaffer: `<img src="${asset('gaffer/home.webp')}" style="position:absolute;width:1306px;left:-24px;top:0">`,
@@ -55,10 +55,10 @@ for (const [name, html] of Object.entries(pages)) {
   await page.evaluate(() => document.fonts.ready);
   writeFileSync(new URL(`public/og/${name}.png`, root), await page.screenshot());
 }
-// iOS rounds the corners itself, so the touch icon sits on a full black square. favicon.png is the fallback for browsers without SVG icons.
-for (const [file, size, bg] of [['favicon.png', 48, 'transparent'], ['apple-touch-icon.png', 180, '#121110']]) {
+// iOS rounds the corners itself, so the touch icon sits on a full navy square. favicon.png is the fallback for browsers without SVG icons.
+for (const [file, size, bg] of [['favicon.png', 48, 'transparent'], ['apple-touch-icon.png', 180, '#0b1530']]) {
   await page.setViewportSize({ width: size, height: size });
-  const svg = file.startsWith('apple') ? icon.replace('stroke="#3b3632"', 'stroke="#121110"') : icon;
+  const svg = file.startsWith('apple') ? icon.replace('stroke="#2b3b5e"', 'stroke="#0b1530"') : icon;
   await page.setContent(`<style>* { margin: 0; } html { background: ${bg}; } svg { display: block; width: ${size}px; }</style>${svg}`);
   writeFileSync(new URL(`public/${file}`, root), await page.screenshot({ omitBackground: true }));
 }

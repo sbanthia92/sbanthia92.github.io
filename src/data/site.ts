@@ -1,8 +1,9 @@
 // Edit this file to change name, nav and links across the site.
 export const site = {
   name: 'Shubham Banthia',
-  tagline: 'Staff-level software engineer',
-  description: 'Staff-level software engineer building production AI agents. 10 years at Amazon, Oracle and Harness.',
+  // Home page headline.
+  tagline: 'I ship software by day and get paged by a tiny human at night.',
+  description: 'Staff-level software engineer building production AI agents. 10+ years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
     { label: 'GitHub', url: 'https://github.com/sbanthia92' },
@@ -11,7 +12,7 @@ export const site = {
   ],
   // Style-guide commit that ui.css, theme.js and reveal.js load from (jsDelivr). Pinned because
   // jsDelivr caches @main for days. Bump it to the guide's latest main commit after a guide change.
-  guideRef: 'a3213d3b455d9376fd3e0da8e32dd4edcc8d565c',
+  guideRef: 'c8cf4630666f399d38042551470835e44a8d28b9',
   // Cloudflare Web Analytics site token (Analytics & Logs > Web Analytics). Empty = no analytics script.
   cfBeaconToken: '8fbdc7758da440cda798b0c48b7cbe8c',
   nav: [
@@ -32,13 +33,14 @@ export const skills = [
   { group: 'Cloud & DevOps', items: 'AWS (Security Guardian certified), OCI, GCP/GKE, Kubernetes, Docker, Terraform, CI/CD' },
 ];
 
-// Headline numbers shown on the home page, biggest impact first. From the public resume, but
-// as percentages or rounded (no raw counts or dollar figures); see CLAUDE.md content rules.
+// Work shown on the home page: a plain title for what was built and at most one number each.
+// Newest first, in the order of the jobs.
+// Facts come from the public resume; see CLAUDE.md content rules.
 export const highlights = [
-  { stat: 'Millions / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
-  { stat: '+40%', label: 'conversion on AWS account sign-up after moving it off a legacy backend, with 55% lower latency', where: 'Amazon' },
-  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell by over 80%', where: 'Oracle' },
-  { stat: '−80%', label: 'high-severity tickets after a DevSecOps overhaul; deploy cycles 78% shorter', where: 'Amazon' },
-  { stat: '−65%', label: 'time to finalize a store planogram, on a service that became the blueprint for hundreds of microservices', where: 'Amazon' },
-  { stat: '−97%', label: 'P99 latency on OCI infrastructure APIs, and CI builds 70% faster', where: 'Oracle' },
+  { where: 'Oracle', title: 'An AI agent for safer operations', text: 'Turns plain-English requests into safe commands and asks a human before anything risky. Used by 100+ engineers.' },
+  { where: 'Amazon', title: 'A calmer, safer on-call', text: 'Led a DevSecOps overhaul for AWS hardware validation. High-severity tickets fell by about 80%.' },
+  { where: 'Amazon', title: 'Catching problems before release', text: 'Built a pre-production environment across 12 teams for AWS hardware validation, so critical issues surface before customers see them.' },
+  { where: 'Harness', title: 'GitOps, from zero to one', text: 'Built core modules of a new product from scratch and helped bring on its first external customers.' },
+  { where: 'Amazon', title: 'Phone verification for AWS', text: 'Brought it in-house and rolled it out country by country, without a single rollback. It saves millions a year.' },
+  { where: 'Amazon', title: 'A blueprint for other teams', text: "Architected Physical Stores' first native AWS service. It became the blueprint for hundreds of microservices." },
 ];
