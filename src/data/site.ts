@@ -12,7 +12,7 @@ export const site = {
   ],
   // Style-guide commit that ui.css, theme.js and reveal.js load from (jsDelivr). Pinned because
   // jsDelivr caches @main for days. Bump it to the guide's latest main commit after a guide change.
-  guideRef: 'c8cf4630666f399d38042551470835e44a8d28b9',
+  guideRef: 'e5801587f4a073b2fa39598894ef46016979f3ea',
   // Cloudflare Web Analytics site token (Analytics & Logs > Web Analytics). Empty = no analytics script.
   cfBeaconToken: '8fbdc7758da440cda798b0c48b7cbe8c',
   nav: [
