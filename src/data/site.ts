@@ -1,8 +1,10 @@
 // Edit this file to change name, nav and links across the site.
 export const site = {
   name: 'Shubham Banthia',
+  // Home hero, above the headline: who I am, then a light line about me (owner's pick).
   tagline: 'Staff-level software engineer',
-  description: 'Staff-level software engineer building production AI agents. 10 years at Amazon, Oracle and Harness.',
+  taglineNote: 'I build AI agents by day and get paged by a tiny human at night.',
+  description: 'Staff-level software engineer building production AI agents. 10+ years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
     { label: 'GitHub', url: 'https://github.com/sbanthia92' },
@@ -35,7 +37,7 @@ export const skills = [
 // Headline numbers shown on the home page, biggest impact first. From the public resume, but
 // as percentages or rounded (no raw counts or dollar figures); see CLAUDE.md content rules.
 export const highlights = [
-  { stat: 'Millions / yr', label: 'saved re-architecting AWS phone PIN verification in-house, with zero rollbacks', where: 'Amazon' },
+  { stat: '−45%', label: 'customer-service cases after bringing AWS phone PIN verification in-house, saving millions a year with zero rollbacks', where: 'Amazon' },
   { stat: '+40%', label: 'conversion on AWS account sign-up after moving it off a legacy backend, with 55% lower latency', where: 'Amazon' },
   { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell by over 80%', where: 'Oracle' },
   { stat: '−80%', label: 'high-severity tickets after a DevSecOps overhaul; deploy cycles 78% shorter', where: 'Amazon' },

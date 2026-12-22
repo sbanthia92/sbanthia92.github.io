@@ -30,7 +30,7 @@ img { display: block; }
 const pages = {
   // Used by every page without its own image. Keep in step with the hero in src/pages/index.astro.
   home: `<div class="home"><p class="role">Staff-level software engineer</p><h1>Shubham Banthia</h1>
-    <div class="headline">10 years of distributed systems at Amazon, Oracle and Harness.<b>Now building production AI agents.</b></div>
+    <div class="headline">10+ years of distributed systems at Amazon, Oracle and Harness.<b>Now building production AI agents.</b></div>
     <div class="foot">${icon}shubhambanthia.com</div></div>`,
   // The rest are named after the project file, e.g. gaffer.png for /projects/gaffer.
   gaffer: `<img src="${asset('gaffer/home.webp')}" style="position:absolute;width:1306px;left:-24px;top:0">`,
