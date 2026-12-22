@@ -21,7 +21,7 @@ const projects = defineCollection({
       coverFit: z.enum(['cover', 'contain']).default('cover'), // contain = show whole image on cards, no cropping
       logo: image().optional(), // small square mark above the headline and on the card
       headline: z.string().optional(), // page h1; falls back to the title
-      status: z.string().optional(), // gold tag above the headline
+      status: z.string().optional(), // accent tag above the headline
       intro: z.string().optional(), // lead paragraph; falls back to the summary
       heroImage: image().optional(), // large image under the buttons; falls back to the cover
       heroAlt: z.string().optional(),
@@ -32,7 +32,7 @@ const projects = defineCollection({
         cols: z.union([z.literal(2), z.literal(3), z.literal(4)]).default(2),
         tiles: z.array(z.object({
           title: z.string(),
-          badge: z.string().optional(), // gold tag beside the title
+          badge: z.string().optional(), // accent tag beside the title
           text: z.string().optional(),
           items: z.array(z.string()).default([]),
           label: z.string().optional(), // small tag above the example
