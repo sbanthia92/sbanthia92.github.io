@@ -1,9 +1,8 @@
 // Edit this file to change name, nav and links across the site.
 export const site = {
   name: 'Shubham Banthia',
-  // Home hero, above the headline: who I am, then a light line about me.
-  tagline: 'Staff-level software engineer',
-  taglineNote: 'I ship software by day and get paged by a tiny human at night.',
+  // Home page headline.
+  tagline: 'I ship software by day and get paged by a tiny human at night.',
   description: 'Staff-level software engineer building production AI agents. 10+ years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
@@ -34,13 +33,11 @@ export const skills = [
   { group: 'Cloud & DevOps', items: 'AWS (Security Guardian certified), OCI, GCP/GKE, Kubernetes, Docker, Terraform, CI/CD' },
 ];
 
-// Headline numbers shown on the home page, biggest impact first. From the public resume, but
-// as percentages or rounded (no raw counts or dollar figures); see CLAUDE.md content rules.
+// Work shown on the home page: a plain title for what was built and at most one number each.
+// Facts come from the public resume; see CLAUDE.md content rules.
 export const highlights = [
-  { stat: '−45%', label: 'customer-service cases after bringing AWS phone PIN verification in-house, saving millions a year with zero rollbacks', where: 'Amazon' },
-  { stat: '+40%', label: 'conversion on AWS account sign-up after moving it off a legacy backend, with 55% lower latency', where: 'Amazon' },
-  { stat: '100+ engineers', label: 'use the LLM ops agent I architected as the safe-ops standard; production incidents fell by over 80%', where: 'Oracle' },
-  { stat: '−80%', label: 'high-severity tickets after a DevSecOps overhaul; deploy cycles 78% shorter', where: 'Amazon' },
-  { stat: '−65%', label: 'time to finalize a store planogram, on a service that became the blueprint for hundreds of microservices', where: 'Amazon' },
-  { stat: '−97%', label: 'P99 latency on OCI infrastructure APIs, and CI builds 70% faster', where: 'Oracle' },
+  { where: 'Oracle', title: 'An AI agent for safer operations', text: 'Turns plain-English requests into safe commands and asks a human before anything risky. Used by 100+ engineers.' },
+  { where: 'Amazon', title: 'Phone verification for AWS', text: 'Brought it in-house and rolled it out country by country, without a single rollback. It saves millions a year.' },
+  { where: 'Amazon', title: 'AWS account sign-up', text: 'Led the move off a legacy backend. Sign-up got faster, and conversion went up 40%.' },
+  { where: 'Harness', title: 'GitOps, from zero to one', text: 'Built core modules of a new product from scratch and helped bring on its first external customers.' },
 ];

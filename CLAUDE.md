@@ -21,7 +21,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The repo is named `sbanthia92.github.io` so the site serves from the root; do not add an Astro `base`. Internal links are root-absolute (`/projects/...`).
 
 ## Structure
-- `src/data/site.ts`: name, tagline, nav, social links, `guideRef`, `cfBeaconToken`, `education`, `skills`, `highlights` (home-page stat tiles, biggest impact first).
+- `src/data/site.ts`: name, tagline, nav, social links, `guideRef`, `cfBeaconToken`, `education`, `skills`, `highlights` (home-page cards: `where, title, text`).
 - `src/data/updated.ts`: date of the latest git commit, read at build time; shown in the footer as "Last updated" on every page.
 - `src/data/queries.ts`: sorted/filtered collection getters (drafts excluded). Use these instead of calling `getCollection` in pages.
 - `src/content.config.ts`: schemas for two collections.
@@ -55,7 +55,8 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - The Experience page also uses data points from the owner's "Shubham_Body_of_Work" Google Doc (approved December 2026): extra Oracle P99 wins, how the CI build was cut, Vetting security, mentoring, non-root fix, workflow restart script and AI code review adoption, and PIN rollout and planogram details. Rules: no internal tool or system names (Greenlit, Bitbucket, CDS, Conductor, ...), and **state latency and timing wins as percentages, not raw seconds or minutes**. Leave out interview-only material (outage story, peer on a PIP, gaps, soft skills). The doc's Gaffer section is out of date.
 - The non-root fix, workflow restart script and AI code review stories are placed under the AWS hardware validation (Vetting) role (the doc says "previous team" and mentions SWF, which Vetting uses); the owner has not confirmed this.
 - Do not publish phone number or city.
-- Tone is relaxed and plain, not a slogan. Current hero headline: "10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents." (owner asked for "10+", December 2026; use it on every page and in the preview image). Above it: `site.tagline` ("Staff-level software engineer", gold) and `site.taglineNote` ("I ship software by day and get paged by a tiny human at night."). The headline is kept smaller than the guide's default h1, and the name in the nav is larger and gold (both in `global.css`), on request.
+- Tone is relaxed and plain, not a slogan. Home page intro: headline `site.tagline` ("I ship software by day and get paged by a tiny human at night."), then "10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents." (owner asked for "10+", December 2026; use it on every page and in the preview image), with the owner's photo on the right (`src/assets/shubham.jpg`, cropped to leave out another person, location data removed). No "Staff-level software engineer" in the home page intro (removed on request). The name in the nav is larger and gold (`global.css`), on request.
+- **Highlights** are four cards with a plain title for what was built and at most one number each. The owner found the earlier percentage tiles too much.
 - No RSS feed (removed on request). Sitemap integration is kept.
 - No Writing section (removed on request, December 2026): no nav item, home section, pages or collection. Re-add only if asked.
 - No hobbies / "Outside work" section on About (removed on request, December 2026).

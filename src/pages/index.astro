@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceList from '../components/ExperienceList.astro';
+import photo from '../assets/shubham.jpg';
 import { site, highlights } from '../data/site';
 import { getProjects, getExperience } from '../data/queries';
 const projects = (await getProjects()).filter((p) => p.data.featured);
@@ -9,14 +11,16 @@ const experience = (await getExperience()).slice(0, 3);
 ---
 <Base>
   <section class="hero">
-    <p class="role">{site.tagline} <span>{site.taglineNote}</span></p>
-    <h1>10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents.</h1>
-    <p class="lead">I build backend systems and cloud infrastructure, and lately AI agents that engineers use every day. Here are a few results from work and the side projects I build for fun.</p>
-    <div class="row">
-      <a class="btn btn-primary" href="/projects">See personal projects</a>
-      {site.social.map((s) => <a class="btn btn-secondary" href={s.url}>{s.label}</a>)}
-      <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email</a>
+    <div class="hero-text">
+      <h1>{site.tagline}</h1>
+      <p class="lead">10+ years of distributed systems at Amazon, Oracle and Harness. Now building production AI agents.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="/projects">See personal projects</a>
+        {site.social.map((s) => <a class="btn btn-secondary" href={s.url}>{s.label}</a>)}
+        <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email</a>
+      </div>
     </div>
+    <Image class="hero-photo" src={photo} alt="Shubham Banthia by a mountain lake" widths={[340, 484]} sizes="(max-width: 700px) 100vw, 340px" quality={85} loading="eager" />
   </section>
 
   <section class="block">
@@ -25,8 +29,8 @@ const experience = (await getExperience()).slice(0, 3);
       {highlights.map((h) => (
         <div class="card stat reveal">
           <div class="where">{h.where}</div>
-          <div class="stat-num">{h.stat}</div>
-          <p>{h.label}</p>
+          <h3>{h.title}</h3>
+          <p>{h.text}</p>
         </div>
       ))}
     </div>
