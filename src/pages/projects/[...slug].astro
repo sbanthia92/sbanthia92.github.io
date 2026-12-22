@@ -13,7 +13,7 @@ const hero = d.heroImage ?? d.cover;
 const heroAlt = d.heroAlt ?? d.coverAlt;
 const external = (url: string) => /^https?:/.test(url);
 ---
-<Base title={d.title} description={d.summary}>
+<Base title={d.title} description={d.summary} preview={project.id}>
   <header class="product-hero">
     <a class="back" href="/projects">← Personal projects</a>
     <p class="product-name with-logo">{d.logo && <Image class="logo" src={d.logo} alt="" width={88} height={88} />}{d.title}</p>
