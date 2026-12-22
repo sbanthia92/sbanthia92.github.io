@@ -11,6 +11,7 @@ headline: Link two footballers in one daily puzzle.
 intro: Everyone gets the same two players each day. Fill in two or three players between them, so that each one played for the same club, in the same season, as the one before.
 links:
   - { label: Play today's puzzle, url: "https://fiveasidelink.com" }
+  - { label: iPhone app on the App Store, url: "https://apps.apple.com/app/five-a-side-link/id6847486384" }
   - { label: Source, url: "https://github.com/sbanthia92/can-you-link-them" }
 sections:
   - id: play
@@ -18,10 +19,10 @@ sections:
     intro: One match-up a day, from kick-off to full time.
     cols: 4
     tiles:
-      - { title: Get the pair, text: "A new start and end player every day at midnight.", image: ../../assets/projects/five-a-side-link/start.webp, alt: "A new puzzle linking André Onana to Florian Wirtz" }
+      - { title: Get the pair, text: "A new start and end player every day at midnight.", image: ../../assets/projects/five-a-side-link/start.webp, alt: "The front page with today's challenge: André Onana to Florian Wirtz" }
       - { title: Pick teammates, text: "Search about 12,000 players from the top five leagues.", image: ../../assets/projects/five-a-side-link/search.webp, alt: "Searching for Mbappé while filling the second slot" }
       - { title: One yellow card, text: "One wrong try is allowed. The second is a red card.", image: ../../assets/projects/five-a-side-link/yellow-card.webp, alt: "A yellow card pop-up showing which link was right and which were wrong" }
-      - { title: Share your stars, text: "A clean win gets three stars. Find the shortest link too.", image: ../../assets/projects/five-a-side-link/solved.webp, alt: "The solved puzzle: Onana, Lukaku, Salah, Wirtz, with clubs and seasons" }
+      - { title: Share your stars, text: "A clean win gets three stars. Find the shortest link too.", image: ../../assets/projects/five-a-side-link/solved.webp, alt: "The solved puzzle drawn on a pitch: Onana, Lukaku, Salah, Wirtz, with clubs and seasons" }
   - id: rules
     title: The rules
     intro: Every link is a sure yes or no.
