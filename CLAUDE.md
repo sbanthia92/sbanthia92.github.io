@@ -31,6 +31,7 @@ If `localhost:4321` shows stale content, an old dev server is holding the port: 
 - `src/pages/`: `index`, `about`, `experience`, `projects/index`, `projects/[...slug]`.
 - `src/components/`: `ProjectCard`, `ExperienceList`, `Contact` (the "Got an idea? Let's build it." card, shown only at the end of About, on request). `src/layouts/Base.astro` holds head, nav (sticky, from `ui.css`, with the theme toggle), the scroll progress bar and the footer.
 - **Analytics**: Cloudflare Web Analytics (free, no cookies, private dashboard in the owner's Cloudflare account). The beacon is only added when `site.cfBeaconToken` is set. It is added as a JS snippet, not through Cloudflare's automatic setup, because the DNS records must stay DNS only. Second Read (`/second-read/`, its own repo) carries the same token, so its pages show in the same dashboard. It replaced Umami (December 2026) because Umami's free plan allows too few sites for the owner's other projects. Trade-off: no average time on site.
+- **Link previews and icon** (owner approved a mockup, December 2026): `public/og/<project file name>.png` (1200x630) is the image shown when a product page is shared; every other page uses `public/og/home.png`, and so does a project without its own file (`src/data/preview.ts`). The icon is a gold "SB" on black (`public/favicon.svg`, plus `favicon.png` and `apple-touch-icon.png`); the owner picked black over gold. All PNGs are drawn by `node scripts/og-images.mjs` (needs Playwright and the Inter font; not part of the build). Re-run it when the home headline, a cover or a logo changes, and add an entry there for each new project. Second Read's own site (`/second-read/`) sets its tags in its own repo.
 - Tile images link to their full-size file, unless the tile itself is a link.
 - Images live in `src/assets/projects/<project>/` and are referenced relatively from frontmatter (`../../assets/projects/...`) so Astro optimizes them.
 
@@ -73,18 +74,16 @@ The Gaffer (`gaffer`), fpl-context-mcp, Second Read (`second-read`, renamed from
 
 ## Potential next features
 Ideas, roughly by value for effort. Move an item to "Structure" above once built, and delete it from here.
-1. **Social preview image**: Open Graph / Twitter card image per page (currently only title and description), so shared links look good.
-2. **Favicon and site icon**: simple SB mark; none set yet.
-3. **Resume page / PDF**: `/resume` page rendered from the experience collection, plus a downloadable PDF. Keep the public-resume-only content rule.
-4. **Project detail upgrades**: "Built with" and "What I learned" sections, per-project metrics, and a live demo embed (for example a Gaffer iframe or video).
-5. **Contact form**: a form via a static form service, in place of the mailto contact card. No server code.
-6. **Search**: client-side search over projects (Pagefind works with static Astro).
-7. **Now / Uses pages**: short pages on current focus and tooling; easy to extend later.
-8. **Timeline view** for experience, with company logos (only with permission to use them).
-9. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
-10. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
-11. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
-12. **Mobile and performance pass**: check all pages at phone width, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
+1. **Resume page / PDF**: `/resume` page rendered from the experience collection, plus a downloadable PDF. Keep the public-resume-only content rule.
+2. **Project detail upgrades**: "Built with" and "What I learned" sections, per-project metrics, and a live demo embed (for example a Gaffer iframe or video).
+3. **Contact form**: a form via a static form service, in place of the mailto contact card. No server code.
+4. **Search**: client-side search over projects (Pagefind works with static Astro).
+5. **Now / Uses pages**: short pages on current focus and tooling; easy to extend later.
+6. **Timeline view** for experience, with company logos (only with permission to use them).
+7. **Tests and checks**: a CI step for link checking, Lighthouse and accessibility (axe), and a check that pushes touching content also update `CLAUDE.md` (pre-push or CI).
+8. **Image workflow**: script to crop and resize screenshots to the right aspect for cards and strip phone status bars.
+9. **Project-card polish**: per-project accent color and an optional `coverPosition` field alongside `coverFit`.
+10. **Mobile and performance pass**: check all pages at phone width, preload fonts. Consider a self-hosted fallback if jsDelivr is slow or down, since all styling depends on it.
 
 ## Commits
 Commit messages end with the Co-Authored-By line for Claude. Work directly on `main`; each push deploys.
