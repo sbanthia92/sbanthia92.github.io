@@ -31,12 +31,20 @@ sections:
       - { title: What counts, text: "Two players who appeared for the same club in the same season, in the top five European leagues, from 2010-11 on." }
       - { title: What doesn't, text: "National teams and friendlies. Unsure pairs are settled before launch or left out." }
       - { title: Stars, text: "Three for a clean win. The hint costs one star and so does the yellow card." }
+  - id: iphone
+    title: On your iPhone
+    intro: The same daily puzzle, with a few extras.
+    cols: 3
+    tiles:
+      - { title: Home Screen widget, text: "See your streak and this week at a glance." }
+      - { title: iCloud sync, text: "Your stats and streak are saved in your own iCloud." }
+      - { title: Daily reminder, text: "An optional nudge at 9 AM." }
   - id: under-the-hood
     title: Under the hood
     intro: The whole game runs on your device.
     cols: 3
     tiles:
-      - { title: No backend, text: "No accounts and no live AI. The game works offline after one visit, and your stats stay on your device." }
+      - { title: No backend, text: "No accounts and no live AI. The game works offline after one visit, and your stats stay on your device or in your own iCloud." }
       - { title: Fresh data, text: "Squad lists are rebuilt every week, and a job checks that upcoming puzzles still work." }
       - { title: Build plan, text: "One shared TypeScript engine builds the teammate links and checks every answer.", href: "https://github.com/sbanthia92/can-you-link-them/blob/main/docs/plan.md" }
 ---
