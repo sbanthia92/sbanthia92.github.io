@@ -44,7 +44,7 @@ sections:
     intro: The whole game runs on your device.
     cols: 3
     tiles:
-      - { title: No backend, text: "No accounts and no live AI. The game works offline after one visit, and your stats stay on your device." }
+      - { title: No backend, text: "No accounts and no live AI. The game works offline after one visit, and your stats stay on your device or in your own iCloud." }
       - { title: Fresh data, text: "Squad lists are rebuilt every week, and a job checks that upcoming puzzles still work." }
       - { title: Build plan, text: "One shared TypeScript engine builds the teammate links and checks every answer.", href: "https://github.com/sbanthia92/can-you-link-them/blob/main/docs/plan.md" }
 ---
