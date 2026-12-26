@@ -1,6 +1,6 @@
 ---
 title: Why Do People Live Here?
-summary: Automated X account that researches one remote or strange place a day and explains why people live there.
+summary: Automated X account that finds one place a day that seems impossible to live in, and explains why people stay.
 order: 4
 tags: [Python, LLM pipeline, PostgreSQL, X API]
 logo: ../../assets/projects/why-do-people-live-here/logo.png
@@ -8,8 +8,8 @@ cover: ../../assets/projects/why-do-people-live-here/banner.png
 coverFit: contain
 coverAlt: "Why do people live here? banner: a dark world map with a dot for every place on the list"
 status: A new place every day on X
-headline: One remote place a day, explained.
-intro: An automated X account that finds remote, harsh or strange places, researches why anyone lives there, checks the facts and posts the story with a map.
+headline: One impossible place a day, and why people stay.
+intro: An automated X account that finds places that seem impossible to live in, researches why people stay, checks the facts and posts the story with a map.
 links:
   - { label: Follow on X, url: "https://x.com/WhyLiveHereX" }
   - { label: Source, url: "https://github.com/sbanthia92/why-do-people-live-here" }
