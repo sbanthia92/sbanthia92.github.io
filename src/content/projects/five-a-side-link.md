@@ -31,6 +31,14 @@ sections:
       - { title: What counts, text: "Two players who appeared for the same club in the same season, in the top five European leagues, from 2010-11 on." }
       - { title: What doesn't, text: "National teams and friendlies. Unsure pairs are settled before launch or left out." }
       - { title: Stars, text: "Three for a clean win. The hint costs one star and so does the yellow card." }
+  - id: iphone
+    title: On your iPhone
+    intro: The same daily puzzle, with a few extras.
+    cols: 3
+    tiles:
+      - { title: Home Screen widget, text: "See your streak and this week at a glance." }
+      - { title: iCloud sync, text: "Your stats and streak are saved in your own iCloud." }
+      - { title: Daily reminder, text: "An optional nudge at 9 AM." }
   - id: under-the-hood
     title: Under the hood
     intro: The whole game runs on your device.
