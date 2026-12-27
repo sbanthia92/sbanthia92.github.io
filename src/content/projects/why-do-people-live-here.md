@@ -16,10 +16,12 @@ links:
 sections:
   - id: posts
     title: A post, up close
-    intro: Yakutat, Alaska, posted December 21, 2026.
+    intro: Yakutat, Alaska, posted December 21, 2026. The satellite view is from the Ushant, France post on December 26.
+    cols: 3
     tiles:
       - { title: The story, text: "A hook, a couple of figures, the history and a question.", image: ../../assets/projects/why-do-people-live-here/post-yakutat.webp, alt: "The Yakutat post on X: no road reaches it, yet it's called the world's smallest community with daily jet service" }
       - { title: The photos, text: "Up to three photos of the place, when free ones exist.", image: ../../assets/projects/why-do-people-live-here/photo-yakutat.webp, alt: "A glacier meeting the sea below snowy mountains, one of the photos on the Yakutat post" }
+      - { title: The satellite view, text: "When a place looks striking from space, the post opens with a Sentinel-2 satellite picture.", image: ../../assets/projects/why-do-people-live-here/post-ushant-satellite.webp, alt: "Satellite picture of Ushant, a jagged green and brown island ringed by white surf in dark blue sea, with a short runway near its eastern end" }
   - id: more-posts
     title: More posts
     intro: Opening lines, copied word for word from the account.
