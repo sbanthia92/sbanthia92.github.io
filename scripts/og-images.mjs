@@ -45,6 +45,9 @@ const pages = {
   'why-do-people-live-here': `<img src="${asset('why-do-people-live-here/banner.png')}" style="width:1200px">
     <div style="height:230px;padding:0 64px;display:flex;align-items:center;gap:32px"><img src="${asset('why-do-people-live-here/logo.png')}" style="width:124px;border-radius:20px">
       <div><h2 style="font-size:46px;font-weight:650;letter-spacing:-.02em">One impossible place a day,<br>and why people stay.</h2><p style="font-size:30px;margin-top:8px">A new place every day on X</p></div></div>`,
+  // Articles are named after the article file.
+  'why-i-want-you-to-fail': `<img src="${uri('src/assets/articles/why-i-want-you-to-fail.png')}" style="width:1200px">
+    <div style="height:150px;display:grid;place-items:center"><h2 style="font-size:50px;font-weight:650;letter-spacing:-.025em">Why I want you to fail at my game sometimes</h2></div>`,
 };
 
 mkdirSync(new URL('public/og/', root), { recursive: true });

@@ -10,14 +10,16 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const d = article.data;
 const project = d.project && (await getEntry(d.project));
+const cover = d.cover ?? project?.data.cover;
+const coverAlt = d.cover ? d.coverAlt : project?.data.coverAlt ?? '';
 const play = project?.data.links[0];
 ---
-<Base title={d.title} description={d.summary} preview={project?.id}>
+<Base title={d.title} description={d.summary} preview={[article.id, project?.id]}>
   <article class="article">
     <a class="back" href="/articles">← Articles</a>
     <div class="when">{articleMeta(article)}</div>
     <h1>{d.title}</h1>
-    {project?.data.cover && <figure class="hero-frame"><Image src={project.data.cover} alt={project.data.coverAlt} widths={[800, 1440]} sizes="(max-width:760px) 100vw, 720px" loading="eager" /></figure>}
+    {cover && <figure class="hero-frame"><Image src={cover} alt={coverAlt} widths={[800, 1440]} sizes="(max-width:760px) 100vw, 720px" loading="eager" /></figure>}
     <Content />
     {project && (
       <aside class="card article-project">

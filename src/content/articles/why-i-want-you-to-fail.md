@@ -3,6 +3,8 @@ title: Why I want you to fail at my game sometimes
 summary: I want you to get it right, and every so often, I want you to get it wrong.
 date: 2026-12-31
 project: five-a-side-link
+cover: ../../assets/articles/why-i-want-you-to-fail.png
+coverAlt: "The Five-a-Side Link puzzle on a phone, between a yellow card that says: Wrong. Try again. And a red card that says: Wrong. Wait until tomorrow."
 ---
 I have been a developer for about 10 years, and it has never been easier to build things. This year I watched so many people use AI to build their own solutions to their own problems and release them to the public. I always had a list of things I wanted to build, so I started too. It was a way to satisfy my curiosity, and also to learn how AI works, because whether we like it or not, that’s the way of the future.
 

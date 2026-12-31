@@ -178,9 +178,9 @@ a.tile h3 { color: var(--accent); }
 
 /* ---------- Articles ---------- */
 .article-list { display: grid; gap: var(--s4); }
-.article-card { display: grid; grid-template-columns: 260px 1fr; gap: var(--s5); align-items: center; color: var(--ink); }
+.article-card { display: grid; grid-template-columns: 320px 1fr; gap: var(--s5); align-items: center; color: var(--ink); }
 .article-card:hover { text-decoration: none; }
-.article-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: var(--r); }
+.article-card img { width: 100%; border: 1px solid var(--line); border-radius: var(--r); }
 .article-card p { color: var(--muted); }
 .article-card .when, .article .when { margin-bottom: var(--s2); color: var(--muted); font-family: var(--mono); font-size: 13px; }
 

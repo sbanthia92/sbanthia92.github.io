@@ -68,10 +68,12 @@ const experience = defineCollection({
 // One markdown file per article: the text is the body, the page is /articles/<file-name>.
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
     date: z.coerce.date(),
+    cover: image().optional(), // banner on the article and its card; falls back to the project's cover
+    coverAlt: z.string().default(''),
     project: reference('projects').optional(), // links the article and that project's page both ways
     draft: z.boolean().default(false),
   }),

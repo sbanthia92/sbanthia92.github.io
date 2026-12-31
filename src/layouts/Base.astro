@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { site } from '../data/site';
 import { lastUpdated } from '../data/updated';
 import { previewImage } from '../data/preview';
-interface Props { title?: string; description?: string; preview?: string }
+interface Props { title?: string; description?: string; preview?: string | (string | undefined)[] }
 const { title, description = site.description, preview } = Astro.props;
 const full = title ? `${title} · ${site.name}` : site.name;
 const path = Astro.url.pathname;
