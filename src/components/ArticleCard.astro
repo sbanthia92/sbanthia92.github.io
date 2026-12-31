@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { articleMeta } from '../data/queries';
+interface Props { article: CollectionEntry<'articles'> }
+const { article } = Astro.props;
+const project = article.data.project && (await getEntry(article.data.project));
+---
+<a class="card hover article-card reveal" href={`/articles/${article.id}`}>
+  {project?.data.cover && <Image src={project.data.cover} alt="" widths={[480, 800]} sizes="(max-width:700px) 100vw, 260px" />}
+  <div>
+    <div class="when">{articleMeta(article)}</div>
+    <h3>{article.data.title}</h3>
+    <p>{article.data.summary}</p>
+    {project && <span class="tag gold">{project.data.title}</span>}
+  </div>
+</a>
