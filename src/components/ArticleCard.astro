@@ -5,9 +5,10 @@ import { articleMeta } from '../data/queries';
 interface Props { article: CollectionEntry<'articles'> }
 const { article } = Astro.props;
 const project = article.data.project && (await getEntry(article.data.project));
+const cover = article.data.cover ?? project?.data.cover;
 ---
 <a class="card hover article-card reveal" href={`/articles/${article.id}`}>
-  {project?.data.cover && <Image src={project.data.cover} alt="" widths={[480, 800]} sizes="(max-width:700px) 100vw, 260px" />}
+  {cover && <Image src={cover} alt="" widths={[480, 960]} sizes="(max-width:700px) 100vw, 320px" />}
   <div>
     <div class="when">{articleMeta(article)}</div>
     <h3>{article.data.title}</h3>
