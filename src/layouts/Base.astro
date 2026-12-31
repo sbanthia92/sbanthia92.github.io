@@ -55,6 +55,26 @@ const image = new URL(previewImage(preview), Astro.site).href;
       </div>
     </div>
   </nav>
+  <!-- Phones: the links swipe sideways. Bring the current page's link into view and fade an edge that hides more links. -->
+  <script is:inline>
+    (() => {
+      const links = document.querySelector('.nav-links');
+      const current = links.querySelector('[aria-current]');
+      const fade = () => {
+        const max = links.scrollWidth - links.clientWidth;
+        links.classList.toggle('more-start', links.scrollLeft > 1);
+        links.classList.toggle('more-end', links.scrollLeft < max - 1);
+      };
+      const show = () => {
+        if (current) links.scrollLeft = current.offsetLeft - (links.clientWidth - current.offsetWidth) / 2;
+        fade();
+      };
+      links.addEventListener('scroll', fade, { passive: true });
+      addEventListener('resize', fade);
+      show();
+      document.fonts?.ready.then(show);
+    })();
+  </script>
   <main class="container">
     <slot />
   </main>
