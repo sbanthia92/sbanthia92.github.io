@@ -2,13 +2,15 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getProjects } from '../../data/queries';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, getProjects } from '../../data/queries';
 export async function getStaticPaths() {
   return (await getProjects()).map((p) => ({ params: { slug: p.id }, props: { project: p } }));
 }
 const { project } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const articles = (await getArticles()).filter((a) => a.data.project?.id === project.id);
 const hero = d.heroImage ?? d.cover;
 const heroAlt = d.heroAlt ?? d.coverAlt;
 const external = (url: string) => /^https?:/.test(url);
@@ -64,6 +66,14 @@ const external = (url: string) => /^https?:/.test(url);
       </div>
     </section>
   ))}
+
+  {articles.length > 0 && (
+    <section class="product-section" id="story">
+      <h2>The story</h2>
+      <p class="subhead">What I learned while building it.</p>
+      <div class="article-list">{articles.map((a) => <ArticleCard article={a} />)}</div>
+    </section>
+  )}
 
   <article class="prose"><Content /></article>
 </Base>

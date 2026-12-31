@@ -18,6 +18,7 @@ export const site = {
   nav: [
     { label: 'Professional experience', href: '/experience' },
     { label: 'Personal projects', href: '/projects' },
+    { label: 'Articles', href: '/articles' },
     { label: 'About', href: '/about' },
   ],
 };

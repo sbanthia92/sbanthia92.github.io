@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { articleMeta, getArticles } from '../../data/queries';
+export async function getStaticPaths() {
+  return (await getArticles()).map((a) => ({ params: { slug: a.id }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+const d = article.data;
+const project = d.project && (await getEntry(d.project));
+const play = project?.data.links[0];
+---
+<Base title={d.title} description={d.summary} preview={project?.id}>
+  <article class="article">
+    <a class="back" href="/articles">← Articles</a>
+    <div class="when">{articleMeta(article)}</div>
+    <h1>{d.title}</h1>
+    {project?.data.cover && <figure class="hero-frame"><Image src={project.data.cover} alt={project.data.coverAlt} widths={[800, 1440]} sizes="(max-width:760px) 100vw, 720px" loading="eager" /></figure>}
+    <Content />
+    {project && (
+      <aside class="card article-project">
+        <h3 class="with-logo">{project.data.logo && <Image class="logo" src={project.data.logo} alt="" width={56} height={56} />}<span>{project.data.title}</span></h3>
+        <p>{project.data.summary}</p>
+        <div class="row">
+          {play && <a class="btn btn-primary" href={play.url}>{play.label} ↗</a>}
+          <a class="btn btn-secondary" href={`/projects/${project.id}`}>About the project</a>
+        </div>
+      </aside>
+    )}
+  </article>
+</Base>

@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // One markdown file per project. The page is built from `sections`: each is a heading,
@@ -65,4 +65,16 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, experience };
+// One markdown file per article: the text is the body, the page is /articles/<file-name>.
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    date: z.coerce.date(),
+    project: reference('projects').optional(), // links the article and that project's page both ways
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, experience, articles };

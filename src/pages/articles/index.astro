@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../data/queries';
+const articles = await getArticles();
+const lead = 'Stories about the things I build, and what I learned.';
+---
+<Base title="Articles" description={lead}>
+  <header class="page-head"><h1>Articles</h1><p class="lead">{lead}</p></header>
+  <div class="article-list">{articles.map((a) => <ArticleCard article={a} />)}</div>
+</Base>
