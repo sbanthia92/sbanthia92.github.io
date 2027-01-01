@@ -2,7 +2,7 @@
 export const site = {
   name: 'Shubham Banthia',
   // Home page headline.
-  tagline: 'I ship software by day and get paged by a tiny human at night.',
+  tagline: 'I ship software by day and get paged by a tiny human at night. I\'m also a dogfather.',
   description: 'Staff-level software engineer building production AI agents. 10+ years at Amazon, Oracle and Harness.',
   email: 'sbanthia92@gmail.com',
   social: [
