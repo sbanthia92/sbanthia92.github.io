@@ -1,7 +1,7 @@
 ---
 title: Why Do People Live Here?
 summary: Automated X account that finds one place a day that seems impossible to live in, and explains why people stay.
-order: 4
+order: 3
 tags: [Python, LLM pipeline, PostgreSQL, X API]
 logo: ../../assets/projects/why-do-people-live-here/logo.png
 cover: ../../assets/projects/why-do-people-live-here/banner.png

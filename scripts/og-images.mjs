@@ -33,10 +33,13 @@ const pages = {
     <div class="headline">10+ years of distributed systems at Amazon, Oracle and Harness.<b>Now building production AI agents.</b></div>
     <div class="foot">${icon}shubhambanthia.com</div></div>`,
   // The rest are named after the project file, e.g. gaffer.png for /projects/gaffer.
-  gaffer: `<img src="${asset('gaffer/home.webp')}" style="position:absolute;width:1306px;left:-24px;top:0">`,
+  gaffer: `<div style="padding-left:64px;width:640px;height:630px;display:flex;flex-direction:column;justify-content:center">
+      <img src="${asset('gaffer/logo.png')}" style="width:96px;border-radius:20px"><h2 style="font-size:62px;letter-spacing:-.03em;line-height:1.1;margin-top:28px">The Gaffer</h2>
+      <p style="font-size:36px;line-height:1.3;margin-top:20px">The website has closed.<br>Its planners live on in<br>fpl-context-mcp.</p></div>
+    <div class="frame" style="left:640px;top:40px;width:510px;height:550px;background:#161616"><img style="height:550px;width:510px;object-fit:cover;object-position:left top" src="${asset('gaffer/answer.webp')}"></div>`,
   'fpl-context-mcp': `<div style="padding-left:64px;width:640px;height:630px;display:flex;flex-direction:column;justify-content:center">
       <h2 style="font-size:62px;letter-spacing:-.03em;line-height:1.1">fpl-context-mcp</h2>
-      <p style="font-size:40px;line-height:1.3;margin-top:20px">Live FPL data for<br>any AI agent.</p></div>
+      <p style="font-size:40px;line-height:1.3;margin-top:20px">Live FPL data<br>and planners for<br>any AI agent.</p></div>
     <div class="frame" style="left:640px;top:40px;width:510px;height:550px;background:#161616"><img style="width:1180px;margin:8px 0 0 -14px" src="${asset('fpl-context-mcp/fixtures.webp')}"></div>`,
   'second-read': `<div style="height:200px;padding:0 56px;display:flex;align-items:center;gap:28px"><img style="width:96px" src="${asset('second-read/logo.svg')}">
       <div><h2 style="font-size:56px;letter-spacing:-.025em;line-height:1.1">Second Read</h2><p style="font-size:31px;margin-top:8px">A second read for your draft, with sources.</p></div></div>
