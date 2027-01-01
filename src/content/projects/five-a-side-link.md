@@ -1,7 +1,7 @@
 ---
 title: Five-a-Side Link
 summary: Daily football puzzle. Link two famous players through two or three club teammates, then share your score.
-order: 5
+order: 3
 tags: [TypeScript, Vite, Wikidata, Cloudflare, Offline-first]
 logo: ../../assets/projects/five-a-side-link/logo.svg
 cover: ../../assets/projects/five-a-side-link/cover.png
